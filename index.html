@@ -1,369 +1,357 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vicente Pacheco Aguilera</title>
-<meta name="claude:search" content="Personal portfolio website of a software engineering student who specialises in test automation, QA tooling and AI-assisted quality engineering. The page opens with a live test run that checks his profile claims one by one, lists projects, a hackathon, education and contact links to GitHub and LinkedIn. Black and white grid with monospace type, like a developer portfolio crossed with a test report; hovering elements shows Playwright-style locators.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--mute:light-dark(#545454,#a8a8a8);--soft:light-dark(#f3f3f3,#141414);--blue:#2f6bff;--pass:light-dark(#08803a,#3ddc84);--fail:light-dark(#d62f32,#ff6b6b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-h1,h2,h3{margin:0;line-height:1.05;font-weight:700;letter-spacing:-.02em}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:var(--ink);border-bottom:1px solid var(--ink)}
-.grid>*{background:var(--bg);padding:clamp(20px,3vw,40px)}
-.wrap{max-width:1440px;margin:0 auto;border-inline:1px solid var(--ink)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vicente Pacheco Aguilera — Software Engineering student in Málaga</title>
+  <meta name="description" content="I’m Vicente, a second-year Software Engineering student in Málaga, Spain. Explore my projects, from satellite alerts to a baby tracker. Available for a full-time internship in summer 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vicennpacheco.github.io/">
+  <meta property="og:title" content="Vicente Pacheco Aguilera — Software Engineering">
+  <meta property="og:description" content="My projects, studies and contact details. I’m based in Málaga, Spain and available for a full-time internship in summer 2027.">
+  <meta property="og:image" content="https://vicennpacheco.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hi, I’m Vicente. An illustration of the Málaga coast.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='15' r='12' fill='%23ffb837'/%3E%3Cpath d='M1 22Q10 17 20 22T39 22M1 31Q10 26 20 31T39 31' stroke='%231858cd' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+    *{box-sizing:border-box}
+    body,h1,h2,h3,p,ul,figure{margin:0}
+    html{scroll-padding-top:24px;background:#fff;color-scheme:light}
+    svg{display:block}
+    a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+    a:hover{text-decoration:underline;text-decoration-thickness:2px}
+    :focus-visible{outline:3px solid currentColor;outline-offset:5px}
+    .skip{position:absolute;top:-100px;left:1em;padding:.6em 1em;color:white;background:#202045;z-index:5}
+    .skip:focus{top:12px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    :root{--ink:#112f52;--blue:#134fc1;--copy:#324f6b;--sky:#edf8ff}
+    body{background:#fff;color:var(--ink);font:17px/1.58 "DM Sans",Arial,sans-serif}
+    .wrap{width:min(1120px,86%);margin:auto}
+    h1,h2,h3{letter-spacing:-.045em;line-height:1.09}
+    h1{font-size:clamp(64px,6.1vw,94px);font-weight:800;letter-spacing:-.065em;margin-bottom:18px}
+    h1 span,.out,.label{color:var(--blue)}
+    h2{font-size:clamp(34px,3.35vw,52px)}
+    h3{font-size:24px}
+    p{color:var(--copy);text-wrap:pretty}
+    .intro{background:linear-gradient(165deg,#f3fbff 25%,#d1efff 84%);position:relative;isolation:isolate;overflow:hidden}
+    .coast{position:absolute;z-index:-1;bottom:-1px;right:0;width:100%;min-width:1100px}
+    header,nav,.brand,.links,.label,.email,.bottom,.row{display:flex;align-items:center}
+    header,.bottom{justify-content:space-between}
+    header{padding-top:27px}
+    .brand,nav a,.links a,.out{text-decoration:none;font-weight:700}
+    .brand{gap:12px;letter-spacing:-.035em;font-size:19px}
+    nav{gap:36px;font-size:16px}
+    nav a{padding:10px 0}
+    .bio{padding:clamp(68px,5vw,110px) 0 max(134px,10.6vw)}
+    .bio p{max-width:510px;font-size:clamp(19px,1.52vw,24px);line-height:1.48;color:var(--ink);letter-spacing:-.018em}
+    .bio p+p{margin-top:8px;font-size:18px;color:var(--copy)}
+    .links{gap:26px;margin-top:28px;flex-wrap:wrap;font-size:16px}
+    .email{gap:9px}
+    .bio .email{padding:13px 22px;background:var(--blue);color:white;border-radius:32px}
+    .bio .email:hover{background:#0b3e9d}
+    .bio .email:focus-visible{outline-color:var(--blue)}
+    .out::after{content:"";display:inline-block;width:.9em;height:.9em;vertical-align:-.08em;margin-left:.23em;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M3.5 3H13v9.5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+    .feature{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:6%;padding:56px 0 84px}
+    .label{gap:10px;font-size:14px;letter-spacing:.085em;text-transform:uppercase;font-weight:800;margin-bottom:12px}
+    .label::before{content:"";width:25px;height:4px;background:#ffb535;border-radius:3px}
+    .feature h2{margin-bottom:8px}.feature .question{margin-top:14px}
+    .question{font-size:23px;line-height:1.35;letter-spacing:-.028em;font-weight:600;color:var(--ink)}
+    .feature p+p,.note p,.project p{margin-top:12px}.project .tech{margin-top:6px}
+    .feature a{display:inline-block;margin-top:20px}
+    .small{font-size:15px}
+    .tech{font-size:15px;font-weight:600;color:var(--blue)}
+    .date{white-space:nowrap}
+    .orbit{width:100%;border-radius:26px}
+    .projects{background:#eff8ff;padding:70px 0}
+    .group{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:32px}
+    .project{background:white;border-radius:22px;padding:30px}
+    .project svg{width:54px;height:54px;margin-bottom:28px}
+    .project h3 a{color:var(--ink)}
+    .project h3 a::after{color:var(--blue);font-size:.83em}
+    .note{padding:34px 0 0;max-width:900px}
+    .row{align-items:flex-start;gap:60px;margin-top:34px}
+    .studies{padding:80px 0}
+    .row>div:first-child{flex:1.5}
+    .row>div+div{flex:1}
+    .studies h3{font-size:21px;margin-bottom:6px;letter-spacing:-.03em}
+    .studies p+h3{margin-top:24px}
+    footer{background:#103771;padding:52px 0;color:white}
+    footer p,footer .out{color:white}
+    footer h2{margin-bottom:12px}
+    footer .links{margin:0;gap:18px}
+    footer .email{font-size:19px;text-decoration:underline}
+    @media(min-width:1650px){.bio{padding-top:7vw;padding-bottom:12vw}}
+    @media(min-width:2000px){.coast{width:2000px;right:50%;transform:translateX(50%)}.bio{padding:150px 0 245px}.intro{background:linear-gradient(#eef9ff 94%,white 94%)}}
+    @media(max-width:1180px){
+      .wrap{width:89%}
+      .bio p{max-width:470px}
+      .group{gap:16px}.project{padding:22px}.project h3{font-size:21px}
+      .bottom{display:block}footer .links{margin-top:22px}
+    }
+    @media(max-width:1000px){
+      .feature{gap:4%;grid-template-columns:1.35fr 1fr}
+      .coast{width:100%;min-width:0}
+      .bio{padding:50px 0 115px}.bio p{max-width:420px}.bio p+p{max-width:375px}
+      .group{grid-template-columns:auto}
+      .project{display:grid;grid-template-columns:64px 1fr;column-gap:12px}
+      .project svg{grid-row:span 4;margin-bottom:0}
+      .row{gap:32px}
+    }
+    @media(max-width:800px){
+      .wrap{width:88%}
+      .coast{width:min(187%,940px);right:0}
+      .bio{padding:52px 0 min(50vw + 40px,290px)}
+      .bio p,.bio p+p{max-width:490px}
+      nav{gap:20px}.brand{font-size:16px;gap:8px}
+      .feature{grid-template-columns:1fr;gap:26px;padding:34px 0 50px}
+      .orbit{max-height:230px;object-fit:cover;aspect-ratio:2/1}
+      .projects,.studies{padding:48px 0}
+      .row{display:block}.row>div+div{margin-top:24px}
+      .group,.row{margin-top:24px}
+    }
+    @media(max-width:610px){
+      header{padding-top:18px}.brand svg{width:34px}
+      nav a:not(:last-child){display:none}
+      nav{font-size:15px}
+      nav a{color:var(--blue)}
+      h1{font-size:clamp(42px,11.65vw,66px);margin-bottom:15px}
+      .bio{padding-top:34px}
+      .bio p{font-size:19px}.bio p+p{font-size:17px}
+      .links{gap:clamp(12px,4vw,24px);font-size:15px;margin-top:20px}
+      .bio .email{padding:11px 16px}
+      .label{font-size:12px}
+      .question{font-size:21px}
+      .project{display:block;padding:24px}.project svg{margin-bottom:18px;width:44px;height:44px}
+      .orbit{aspect-ratio:1.5;max-height:none;border-radius:18px}
+      footer .email{width:100%}
+    }
+    @media(max-width:380px){.brand{font-size:15px}.bio .email{padding-inline:13px}.links{gap:12px;font-size:14px}}
+  </style>
 </head>
-<body>
-<div class="wrap">
-
-<style>
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between;padding:0 clamp(16px,3vw,40px);min-height:60px;background:var(--bg);border-bottom:1px solid var(--ink)}
-.top .me{font:700 16px "IBM Plex Mono",monospace;text-decoration:none}
-.top nav{display:flex;gap:4px;flex-wrap:wrap}
-.top nav a,.tog{font:500 14px "IBM Plex Mono",monospace;text-decoration:none;padding:10px 12px;border:0;background:none;color:var(--ink);cursor:pointer}
-.top nav a:hover,.tog:hover{background:var(--ink);color:var(--bg)}
-.tog{border:1px solid var(--ink);min-height:40px}
-.tog[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-@media(max-width:760px){.top nav{display:none}}
-@media(hover:none){.tog{display:none}}
-</style>
-<header class="top">
-<a class="me" href="#top">vicente.pacheco</a>
-<nav aria-label="Sections"><a href="#projects">projects</a><a href="#hackathon">hackathon</a><a href="#education">education</a><a href="#contact">contact</a></nav>
-<button class="tog" id="tog" type="button" aria-pressed="true">Inspect: on</button>
-</header>
-
-<style>
-.hero{min-height:min(84vh,800px)}
-.intro{grid-column:span 7;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.intro h1{font-size:clamp(44px,7.2vw,104px);letter-spacing:-.045em;line-height:.95;overflow-wrap:break-word}
-.intro .role{font-size:clamp(19px,2vw,24px);max-width:30ch;margin:0;font-weight:500}
-.intro p{margin:0;max-width:56ch;color:var(--mute)}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1.5px solid var(--ink);font:500 15px "IBM Plex Mono",monospace;text-decoration:none;background:var(--bg);color:var(--ink);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
-.btn.dark{background:var(--ink);color:var(--bg)}
-.btn svg{width:18px;height:18px;fill:currentColor}
-.runner{grid-column:span 5;background:var(--soft)!important;display:flex;flex-direction:column;gap:14px;font-family:"IBM Plex Mono",monospace}
-.runner .head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
-.runner .cmd{font-size:14px;margin:0;color:var(--ink)}
-.runner ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.runner li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid light-dark(#d6d6d6,#2a2a2a);font-size:14px;align-items:start}
-.runner li .s{color:var(--pass);font-weight:700}
-.runner li .ms{color:var(--mute);font-size:13px}
-.runner li .ev{grid-column:2/4;color:var(--mute);font:13.5px/1.5 "IBM Plex Sans",sans-serif;margin-top:-2px}
-.runner.go li .s{color:var(--mute)}
-.runner.go li .s::after{content:""}
-.runner li.wait{opacity:.35}
-.runner li.wait .s,.runner li.now .s{color:var(--mute)}
-.runner li.now .s{animation:blink .5s steps(2) infinite}
-@keyframes blink{50%{opacity:.2}}
-.sum{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;margin-top:auto}
-.sum b{color:var(--pass)}
-.rerun{font:500 14px "IBM Plex Mono",monospace;background:none;border:1.5px solid var(--ink);color:var(--ink);min-height:44px;padding:0 16px;cursor:pointer}
-.rerun:hover{background:var(--ink);color:var(--bg)}
-@media(max-width:980px){.intro,.runner{grid-column:span 12}.hero{min-height:0}}
-</style>
-<section class="grid hero" id="top">
+<body id="top">
+<a class="skip" href="#projects">Skip to projects</a>
 <div class="intro">
-<h1>Vicente Pacheco Aguilera</h1>
-<div style="display:flex;flex-direction:column;gap:18px">
-<p class="role">I build tools that test software, and software that holds up under tests.</p>
-<p>Second-year Software Engineering student at Universidad de Málaga, working in TypeScript and Python on test automation, QA tooling and AI agents. Based in Málaga, open to internships, comfortable working in English.</p>
+  <header class="wrap">
+    <a class="brand" href="#top">
+      <svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="16" r="13" fill="#ffb535"/>
+        <path d="M2 25q9-6 20 0t20 0" fill="none" stroke="#f1faff" stroke-width="10"/>
+        <path d="M3 25q9-6 19 0t19 0M3 34q9-6 19 0t19 0" stroke="#1556cc" stroke-linecap="round" stroke-width="5" fill="none"/>
+      </svg>
+      Vicente Pacheco Aguilera
+    </a>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  </header>
+  <div class="wrap bio">
+    <h1>Hi, I’m <span>Vicente.</span></h1>
+    <p>I’m a second-year Software Engineering student at Universidad de Málaga in Spain.</p>
+    <p>I’m available for a full-time internship in summer 2027.</p>
+    <div class="links">
+        <a href="mailto:vpa.2007.vpa@gmail.com" class="email"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email me</a>
+        <a class="out" href="https://github.com/vicennpacheco">GitHub</a>
+        <a class="out" href="https://www.linkedin.com/in/vicente-pacheco-aguilera-89a660393">LinkedIn</a>
+    </div>
+  </div>
+  <svg class="coast" viewBox="0 0 1440 540" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#71d5ed"/><stop offset="1" stop-color="#258ada"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffce54"/><stop offset="1" stop-color="#ff9061"/>
+    </linearGradient>
+    <pattern id="windows" width="12" height="13" patternUnits="userSpaceOnUse"><path fill="#58509a" d="M3 3h4v6H3z"/></pattern>
+    <g id="home">
+      <path fill="#ffb78b" d="M0 0h38v65H0z"/><path fill="#fff6de" d="M0 0h25v65H0z"/>
+      <path fill="url(#windows)" d="M0 0h25v65H0z"/><path fill="#e97358" d="M-2-3h42v5H-2z"/>
+    </g>
+    <g id="palm" fill="currentColor">
+      <path d="M-4 0Q-1-45-5-81Q3-60 3 0Z"/>
+      <path transform="translate(-4 -79)" d="M0 0Q-23-18-36 4L-24-1L-26 3Q-16-3 0 2Q-22-2-20 21L-15 13V18Q-9 5 0 3Q-13 12-4 27Q-3 12 3 4Q13 7 19 24L21 16L25 22Q23 3 4 1Q21-6 34 3L29-4L37-1Q21-17 4-2Q11-18 25-18Q12-24 4-13L6-23Q-1-17 0-5Q-10-25-24-17L-16-14L-19-13Q-7-10 0 0"/>
+    </g>
+    <path id="gull" d="M0 0q13-3 22 6Q29-5 44-6Q30-1 23 11Q15 4 0 0" fill="#204888"/>
+    <path id="boat" d="M0 0h47l-8 7H8Z" fill="#134d95"/>
+    <g id="sail"><use href="#boat"/><path fill="#fff" d="M6-4L27-52V-4zm24 0v-40l13 40Z"/></g>
+    <g id="bell">
+      <path fill="#ffcc94" d="M0 0h32v82H0z"/><path fill="#d77d59" d="M24 0h8v82h-8z"/>
+      <path fill="#704d73" d="M5 22V10a6 6 0 0 1 12 0v12zM5 50V38a6 6 0 0 1 12 0v12z"/>
+      <path fill="#fff8d7" d="M-4-4H35V1H-4zm0 28H35v4H-4zm0 27H35v4H-4z"/>
+      <path fill="#d07751" d="M-3-7h38v3H-3zM-2-7l2-9 3 9zm22 0 2-9 3 9zm10 0 2-9 3 9z"/>
+    </g>
+  </defs>
+  <circle cx="1070" cy="248" r="118" fill="url(#sun)"/>
+  <g fill="#fff">
+    <path d="M727 213h189q-15-10-42-9q-13-36-54-22q-30-13-50 17q-32 2-43 14M1160 157h280v-17q-38-11-94-4q-42-45-97 0q-34-4-48 12Z"/>
+    <path d="M892 242q43-12 73-3l62 3Z"/>
+  </g>
+  <use href="#gull" transform="translate(857 132) rotate(-8)"/>
+  <use href="#gull" transform="translate(908 151) scale(.64)"/>
+  <use href="#gull" transform="translate(944 102) scale(.51) rotate(13)"/>
+  <path fill="#96c6ef" d="M582 431L781 388L843 357L906 335L963 342L1026 308L1090 296L1222 227L1302 221L1440 192V442Z"/>
+  <path fill="#659de1" d="M739 426L938 364L1011 363L1122 304L1180 293L1280 245L1345 240L1440 208V429Z"/>
+  <path fill="#327aca" d="M828 430Q970 350 1098 363L1219 317L1279 307L1349 274L1440 266V436Z"/>
+  <path fill="#2463ab" d="M1036 389L1106 341L1173 321L1204 296L1271 295L1303 280L1425 261L1440 281V417Z"/>
+  <path fill="#f3a978" d="M1118 343v-18h9v-9h16v6h16v-13h12v-8h8v-19h16v9h39v-7h14v-7h15v9h13v13h-48l-26 6-16 13-38 8Z"/>
+  <path fill="#fff1cd" d="M1127 316h10v9h-10zm52-34h10v21h-10zm17 9h33v5h-33zm52-14h8v11h-8z"/>
+  <path fill="#ffe5c5" d="M703 428v-7h19v-6h14v-6h18v6h18v-14h16v-6h17v6h8v-10h21v-9h13v6h13v-14h12v9h11v-15h7v10h15v-18h13v4h9v-12h14v14h24v66Z"/>
+  <path fill="#eca78a" d="M752 429v-8h17v-6h25v-8h26v-5h34v-9h10v8h14v-11h13v-4h30v-6h29v52Z"/>
+  <g transform="translate(971 293)">
+    <path fill="#ee9563" d="M-40 110V43H0V24h76V8h25v98Z"/>
+    <path fill="#ffd698" d="M-41 104V46H0V31h72v67Z"/>
+    <path fill="#fff7d3" d="M-45 44H0v6h-45zM21 25l24-12 26 12Z"/>
+    <path fill="#a5534b" d="M-46 44l20-11H6v11zm69-19 22-15 28 15H67L45 16 28 25Z"/>
+    <use href="#bell" y="-24"/><use href="#bell" transform="translate(72 11) scale(.84)"/>
+    <path fill="#964f4b" d="M3-31q0-20 12-22Q28-51 28-31ZM13-51v-11h4v11z"/>
+    <path fill="#705078" d="M38 61V45a6 6 0 0 1 12 0v16zm20 0V45a5 5 0 0 1 10 0v16z"/>
+    <path fill="#fff6d5" d="M32 63h40v4H32zM32 28h42v4H32z"/>
+  </g>
+  <use href="#home" x="901" y="385"/><use href="#home" x="947" y="366"/>
+  <use href="#home" x="982" y="378"/><use href="#home" x="1022" y="368"/>
+  <use href="#home" x="1067" y="351"/><use href="#home" x="1104" y="365"/>
+  <use href="#home" x="1141" y="343"/><use href="#home" x="1179" y="355"/>
+  <use href="#home" x="1215" y="344"/><use href="#home" x="1260" y="337"/>
+  <path fill="#1e6994" d="M804 429q80-38 139-24q46-33 86-17q17-26 53-9q84-25 129-8l229-20v92Z"/>
+  <g color="#114d82"><use href="#palm" transform="translate(1087 410) scale(.6)"/><use href="#palm" transform="translate(1139 406) scale(.8)"/><use href="#palm" transform="translate(1182 408) scale(.56)"/><use href="#palm" transform="translate(1381 400) scale(1.34)"/><use href="#palm" transform="translate(1435 418) scale(1.84)"/></g>
+  <g transform="translate(1305 200)">
+    <path fill="#fffaf0" d="M-19 32h38l17 164h-72Z"/>
+    <path fill="#9ec9e9" d="M6 32h13l17 164H9L16 186Z"/>
+    <path fill="#194e88" d="M-25 29h50v6h-50zm9-15h32v15h-32zm3-17h26v17h-26zM-19-3q18-25 38 0Z"/>
+    <path stroke="#194e88" stroke-width="2" d="M0-12v-16M-24 30V18H24v12M-20 18v12M20 18v12"/>
+    <path fill="#ffca55" d="M-9-1h7v12h-7zM1-1h7v12H1z"/>
+    <path fill="#255599" d="M-8 51h8v14h-8zm-1 39h9v15h-9zm-1 42H0v16h-10z"/>
+    <path fill="#fff7ed" d="M-80 165H49v41H-80z"/><path fill="#f48052" d="M-88 165l11-9H47l10 9Z"/>
+    <path fill="url(#windows)" d="M-76 171h115v27H-76z"/>
+  </g>
+  <path fill="#163f85" d="M884 426L1184 393H1440V446Z"/>
+  <path fill="url(#water)" d="M0 466Q430 416 767 425H1440V540H0Z"/>
+  <path fill="#1759a7" d="M997 440L1151 410L1226 401H1440V446Z"/>
+  <path fill="#fda365" d="M982 427L1186 397L1440 393v17h-232l-226 22Z"/>
+  <path fill="#d9faff" d="M298 460l146-5-33 6zm229-4 176-6-94 6zm139-23 145-4-47 4zM885 446l212-3-148 6zm210 12 158-3-53 4zm-300 13 183-6-64 6zM611 484l87-5-15 4zm379-2 277-11-74 7zm213 7 222-6-80 7Z"/>
+  <use href="#sail" transform="translate(762 451) scale(1.4)"/><use href="#sail" transform="translate(617 437) scale(.55)"/>
+  <path fill="#135dbb" d="M744 467l83-3-45 6zm-131-23h36l-18 2z"/>
+  <path fill="#fff" d="M0 436C398 405 519 530 1011 499Q1242 483 1440 519V541H0Z"/>
+</svg>
 </div>
-<div class="btns">
-<a class="btn dark" href="https://github.com/vicennpacheco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.830 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
-<a class="btn" href="https://www.linkedin.com/in/vicente-pacheco-aguilera-89a660393" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.060 2.060 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
-<a class="btn" href="#contact">Email me</a>
-</div>
-</div>
-<div class="runner" id="runner" aria-label="Test run checking the claims on this page">
-<div class="head"><span>portfolio.spec.ts</span><span>chromium</span></div>
-<p class="cmd">$ npx playwright test portfolio.spec.ts</p>
-<ol id="tests">
-<li><span class="s">✓</span><span>ships real projects</span><span class="ms">41ms</span><span class="ev">6 public repositories on GitHub, one MVP in production</span></li>
-<li><span class="s">✓</span><span>writes tested code</span><span class="ms">63ms</span><span class="ev">AST-Navigator-MCP: 71 tests passed, 0 failed</span></li>
-<li><span class="s">✓</span><span>builds QA tooling</span><span class="ms">38ms</span><span class="ev">QA-Bot audits websites with Playwright, behind a login too</span></li>
-<li><span class="s">✓</span><span>works with AI agents</span><span class="ms">52ms</span><span class="ev">Model Context Protocol server, Claude Code</span></li>
-<li><span class="s">✓</span><span>works in English</span><span class="ms">29ms</span><span class="ev">C1 (British Council) and a US High School Diploma</span></li>
-<li><span class="s">✓</span><span>is available</span><span class="ms">17ms</span><span class="ev">Open to internships in Málaga</span></li>
-</ol>
-<div class="sum"><span id="sum"><b>6 passed</b> (240ms)</span><button class="rerun" id="rerun" type="button">Run again</button></div>
-</div>
-</section>
-
-<style>
-.stat{grid-column:span 3;display:flex;flex-direction:column;gap:6px}
-.stat div{font:700 clamp(40px,5vw,68px)/1 "IBM Plex Mono",monospace;letter-spacing:-.04em}
-.stat span{color:var(--mute);font-size:15px}
-.stat.f div{color:var(--fail)}
-.stat.p div{color:var(--pass)}
-@media(max-width:860px){.stat{grid-column:span 6}}
-</style>
-<section class="grid" aria-label="Key figures">
-<div class="stat"><div data-n="6">6</div><span>projects shipped, all public on GitHub</span></div>
-<div class="stat p"><div data-n="71">71</div><span>tests passing in AST-Navigator-MCP</span></div>
-<div class="stat f"><div>0</div><span>tests failing</span></div>
-<div class="stat"><div>C1</div><span>English, Aptis ESOL</span></div>
-</section>
-
-<style>
-.sh{grid-column:span 12;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.sh h2{font-size:clamp(34px,5vw,64px)}
-.sh p{margin:0;color:var(--mute);max-width:46ch}
-.proj{display:flex;flex-direction:column;gap:14px;text-decoration:none;transition:background .12s,color .12s}
-.proj.big{grid-column:span 6;min-height:340px}
-.proj.sm{grid-column:span 4}
-.proj h3{font-size:clamp(24px,2.6vw,36px)}
-.proj.sm h3{font-size:24px}
-.proj p{margin:0;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font:500 13px "IBM Plex Mono",monospace;border:1px solid currentColor;padding:3px 9px}
-.proj .path{margin-top:auto;font:500 14px "IBM Plex Mono",monospace;text-decoration:underline;text-underline-offset:4px}
-.proj .what{font:500 13.5px "IBM Plex Mono",monospace;color:var(--blue)}
-.proj:hover{background:var(--ink);color:var(--bg)}
-.proj:hover p{color:inherit;opacity:.8}
-.proj:hover .what{color:#8fb0ff}
-@media(max-width:980px){.proj.big{grid-column:span 12;min-height:0}.proj.sm{grid-column:span 12}}
-</style>
-<section class="grid" id="projects">
-<div class="sh"><h2>Projects</h2><p>Two testing tools first, then a production web app and two data projects. Every card opens its repository.</p></div>
-<a class="proj big" href="https://github.com/vicennpacheco/QA-Bot" target="_blank" rel="noopener">
-<span class="what">Test automation</span>
-<h3>QA-Bot</h3>
-<div class="chips"><span>TypeScript</span><span>Playwright</span><span>Node.js</span></div>
-<p>A command-line bot that crawls a website and audits it on its own: console errors, broken links and forms that fail to submit. It keeps logged-in sessions between runs, so it can test pages that sit behind a login.</p>
-<span class="path">vicennpacheco/QA-Bot</span>
-</a>
-<a class="proj big" href="https://github.com/vicennpacheco/AST-Navigator-MCP" target="_blank" rel="noopener">
-<span class="what">AI agent tooling</span>
-<h3>AST-Navigator-MCP</h3>
-<div class="chips"><span>TypeScript</span><span>Model Context Protocol</span></div>
-<p>An MCP server that lets AI coding agents move through JavaScript and TypeScript repositories by their abstract syntax tree instead of raw text. Repository access is sandboxed, and the server is covered by 71 tests with 0 failures.</p>
-<span class="path">vicennpacheco/AST-Navigator-MCP</span>
-</a>
-<a class="proj sm" href="https://github.com/vicennpacheco/baby-tracker" target="_blank" rel="noopener">
-<span class="what">In production</span>
-<h3>Nidly</h3>
-<div class="chips"><span>PWA</span><span>SaaS</span></div>
-<p>Baby-tracking web app for families. The MVP has been in production since October 2026, used by a real family on iOS and Android.</p>
-<span class="path">vicennpacheco/baby-tracker</span>
-</a>
-<a class="proj sm" href="https://github.com/vicennpacheco/aegis-ml-telemetry" target="_blank" rel="noopener">
-<span class="what">Machine learning</span>
-<h3>Aegis</h3>
-<div class="chips"><span>TypeScript</span><span>Azure Data Explorer</span><span>Python</span></div>
-<p>Anomaly detection on streaming IoT telemetry: a TypeScript generator feeds Azure Data Explorer and an Isolation Forest model flags outliers.</p>
-<span class="path">vicennpacheco/aegis-ml-telemetry</span>
-</a>
-<a class="proj sm" href="https://github.com/vicennpacheco/analisis-violencia-genero-spain" target="_blank" rel="noopener">
-<span class="what">Data analysis</span>
-<h3>Gender-based violence in Spain</h3>
-<div class="chips"><span>Python</span><span>Open data</span></div>
-<p>Analysis of official open data, with figures normalised to rates per 10,000 women so regions can be compared fairly.</p>
-<span class="path">vicennpacheco/analisis-violencia-genero-spain</span>
-</a>
-</section>
-
-<style>
-.hk{grid-column:span 5;display:flex;flex-direction:column;gap:16px}
-.hk h3{font-size:clamp(26px,3vw,40px)}
-.hk p{margin:0;color:var(--mute)}
-.pipe{grid-column:span 7;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ink)!important}
-.pipe div{background:var(--bg);padding:20px clamp(16px,2vw,28px);display:flex;gap:14px;align-items:baseline}
-.pipe b{font:700 15px "IBM Plex Mono",monospace;color:var(--blue);flex:none}
-.pipe div:last-child{grid-column:span 2;background:var(--ink);color:var(--bg)}
-.pipe div:last-child b{color:#8fb0ff}
-@media(max-width:980px){.hk,.pipe{grid-column:span 12}}
-@media(max-width:520px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe div:last-child{grid-column:auto}}
-</style>
-<section class="grid" id="hackathon">
-<div class="sh"><h2>Hackathon</h2><p>III Malackathon, Universidad de Málaga. Team of four.</p></div>
-<div class="hk">
-<h3>Mercedes-Benz challenge: Clustering the Star</h3>
-<p>We segmented a customer base with unsupervised learning so each group could get its own offers, maintenance plans, loyalty rewards and messages. The pipeline on the right is the order we worked in.</p>
-<div class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>UMAP</span><span>Streamlit</span><span>Plotly</span></div>
-<a class="btn" href="https://github.com/vicennpacheco/clustering-the-star" target="_blank" rel="noopener" style="align-self:flex-start">Open the repository</a>
-</div>
-<div class="pipe">
-<div><b>1</b><span>Explore and clean the customer data</span></div>
-<div><b>2</b><span>Engineer features from business questions</span></div>
-<div><b>3</b><span>Compare K-Means with Gaussian Mixture</span></div>
-<div><b>4</b><span>Check cluster stability with jackknife resampling</span></div>
-<div><b>5</b><span>Explain each segment with an auxiliary Random Forest</span></div>
-<div><b>6</b><span>Write a personalised email for each segment</span></div>
-<div><b>7</b><span>Ship an interactive Streamlit dashboard for the team</span></div>
-</div>
-</section>
-
-<style>
-.col{grid-column:span 6}
-.col h3{font-size:22px;margin-bottom:18px}
-.tl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid light-dark(#d6d6d6,#2a2a2a)}
-.tl .d{font:500 14px "IBM Plex Mono",monospace;color:var(--mute);padding-top:2px}
-.tl b{display:block;font-weight:600}
-.tl span{color:var(--mute);font-size:15px}
-.sk{display:flex;flex-wrap:wrap;gap:6px}
-.sk span{font:500 13.5px "IBM Plex Mono",monospace;background:var(--soft);padding:5px 10px}
-@media(max-width:860px){.col{grid-column:span 12}}
-@media(max-width:420px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
-</style>
-<section class="grid" id="education">
-<div class="sh"><h2>Education</h2><p>A school year in Illinois behind me, an Erasmus+ year in Warsaw ahead.</p></div>
-<div class="col">
-<h3>Studies and certificates</h3>
-<ol class="tl">
-<li><span class="d">2025–2029</span><div><b>BEng Software Engineering</b><span>ETSI Informática, Universidad de Málaga. 2nd year.</span></div></li>
-<li><span class="d">2027/28</span><div><b>Erasmus+ exchange, accepted</b><span>Warsaw University of Technology, Poland. Full academic year.</span></div></li>
-<li><span class="d">2024–2025</span><div><b>US High School Diploma</b><span>Patoka High School, Illinois. Senior-year exchange, full immersion.</span></div></li>
-<li><span class="d">Oct 2026</span><div><b>Aptis ESOL English C1</b><span>British Council</span></div></li>
-<li><span class="d">Jul 2026</span><div><b>Claude Code 101</b><span>Anthropic</span></div></li>
-<li><span class="d">Mar 2026</span><div><b>Intermediate Machine Learning</b><span>Kaggle</span></div></li>
-</ol>
-</div>
-<div class="col">
-<h3>Skills</h3>
-<ol class="tl">
-<li><span class="d">Code</span><div class="sk"><span>Python</span><span>TypeScript</span><span>Node.js</span><span>Git</span></div></li>
-<li><span class="d">Testing</span><div class="sk"><span>Playwright</span><span>Automated testing</span><span>QA tooling</span></div></li>
-<li><span class="d">AI</span><div class="sk"><span>MCP servers</span><span>Claude Code</span></div></li>
-<li><span class="d">Data</span><div class="sk"><span>pandas</span><span>scikit-learn</span><span>Azure Data Explorer</span><span>Streamlit</span></div></li>
-<li><span class="d">Web</span><div class="sk"><span>Progressive web apps</span></div></li>
-<li><span class="d">Spoken</span><div class="sk"><span>Spanish, native</span><span>English, C1</span></div></li>
-</ol>
-</div>
-</section>
-
-<style>
-.cta{grid-column:span 12;background:var(--ink)!important;color:var(--bg);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:clamp(40px,6vw,88px)!important}
-.cta h2{font-size:clamp(34px,5vw,64px)}
-.cta p{margin:16px 0 0;opacity:.75;max-width:52ch}
-.cta .mail{font:700 clamp(18px,2.2vw,26px) "IBM Plex Mono",monospace;word-break:break-all;color:var(--bg)}
-.cta .btns{margin-top:18px}
-.cta .btn{background:var(--ink);color:var(--bg);border-color:var(--bg)}
-.cta .btn:hover{box-shadow:3px 3px 0 var(--bg)}
-.cta .btn.dark{background:var(--bg);color:var(--ink)}
-.copied{font:500 14px "IBM Plex Mono",monospace;margin-top:10px;min-height:20px;color:#8fb0ff}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px clamp(16px,3vw,40px);font:14px "IBM Plex Mono",monospace;color:var(--mute)}
-@media(max-width:860px){.cta{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="grid" id="contact">
-<div class="cta">
-<div>
-<h2>Looking for an internship in test automation and AI-assisted QA</h2>
-<p>If your team tests software at scale, or builds tools that help others test it, I would like to hear about it.</p>
-</div>
-<div>
-<a class="mail" href="mailto:vpa.2007.vpa@gmail.com">vpa.2007.vpa@gmail.com</a>
-<div class="btns">
-<button class="btn dark" id="copy" type="button">Copy email</button>
-<a class="btn" href="https://www.linkedin.com/in/vicente-pacheco-aguilera-89a660393" target="_blank" rel="noopener">LinkedIn</a>
-<a class="btn" href="https://github.com/vicennpacheco" target="_blank" rel="noopener">GitHub</a>
-</div>
-<div class="copied" id="copied" aria-live="polite"></div>
-</div>
-</div>
-</section>
-<footer><span>Vicente Pacheco Aguilera, Málaga</span><span>Hover anything to see its Playwright locator</span></footer>
-</div>
-
-<style>
-#box{position:fixed;pointer-events:none;z-index:50;border:1.5px solid var(--blue);background:rgba(47,107,255,.08);display:none;transition:all .08s}
-#tag{position:fixed;pointer-events:none;z-index:51;display:none;background:var(--blue);color:#fff;font:500 12.5px/1.3 "IBM Plex Mono",monospace;padding:5px 8px;max-width:min(520px,90vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-</style>
-<div id="box"></div><div id="tag"></div>
-
-<script>
-{
-const safe=(f)=>{try{f()}catch(e){console.warn(e)}};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-safe(()=>{
-  const r=document.getElementById('runner'),items=[...document.querySelectorAll('#tests li')],sum=document.getElementById('sum'),btn=document.getElementById('rerun');
-  let timers=[];
-  const run=()=>{
-    timers.forEach(clearTimeout);timers=[];
-    if(reduce){return}
-    items.forEach(li=>{li.className='wait';li.querySelector('.s').textContent='○'});
-    sum.innerHTML='Running 6 tests using 1 worker';
-    let total=0;
-    items.forEach((li,i)=>{
-      const ms=parseInt(li.querySelector('.ms').textContent,10);
-      timers.push(setTimeout(()=>{li.className='now'},300+i*420));
-      timers.push(setTimeout(()=>{li.className='';li.querySelector('.s').textContent='✓';total+=ms},300+i*420+300));
-    });
-    timers.push(setTimeout(()=>{sum.innerHTML='<b>6 passed</b> ('+total+'ms)'},300+items.length*420+120));
-  };
-  btn.addEventListener('click',run);
-  run();
-});
-
-safe(()=>{
-  if(reduce)return;
-  const els=[...document.querySelectorAll('[data-n]')];
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now();
-    const step=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:0.05});
-  els.forEach(el=>io.observe(el));
-  setTimeout(()=>els.forEach(el=>el.textContent=el.dataset.n),6000);
-});
-
-safe(()=>{
-  const box=document.getElementById('box'),tag=document.getElementById('tag'),tog=document.getElementById('tog');
-  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  let on=true;
-  try{if(localStorage.getItem('inspect')==='off')on=false}catch(e){}
-  const paint=()=>{tog.setAttribute('aria-pressed',on);tog.textContent='Inspect: '+(on?'on':'off');if(!on){box.style.display='none';tag.style.display='none'}};
-  paint();
-  tog.addEventListener('click',()=>{on=!on;try{localStorage.setItem('inspect',on?'on':'off')}catch(e){}paint()});
-  const sel='h1,h2,h3,a,button,p,li,.chips span,.sk span,.stat';
-  const q=s=>s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-  const name=el=>(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim();
-  const cut=s=>s.length>38?s.slice(0,38)+'…':s;
-  const loc=el=>{
-    const t=el.tagName,n=cut(name(el));
-    if(/^H[1-3]$/.test(t))return "getByRole('heading', { name: '"+q(n)+"' })";
-    if(t==='A')return "getByRole('link', { name: '"+q(cut(name(el.querySelector('h3')||el)))+"' })";
-    if(t==='BUTTON')return "getByRole('button', { name: '"+q(n)+"' })";
-    if(t==='LI')return "getByRole('listitem').filter({ hasText: '"+q(cut(name(el)))+"' })";
-    return "getByText('"+q(n)+"')";
-  };
-  let cur=null;
-  const place=()=>{
-    if(!cur)return;const b=cur.getBoundingClientRect();
-    Object.assign(box.style,{display:'block',left:b.left-3+'px',top:b.top-3+'px',width:b.width+6+'px',height:b.height+6+'px'});
-    tag.style.display='block';
-    const tw=tag.offsetWidth;let x=Math.max(8,Math.min(b.left-3,innerWidth-tw-8));let y=b.top-3-tag.offsetHeight;if(y<64)y=b.bottom+3;
-    tag.style.left=x+'px';tag.style.top=y+'px';
-  };
-  document.addEventListener('mousemove',e=>{
-    if(!on)return;
-    const el=e.target.closest(sel);
-    if(!el||el.closest('.top')){cur=null;box.style.display='none';tag.style.display='none';return}
-    const target=el.closest('a.proj')||el;
-    if(target!==cur){cur=target;tag.textContent='page.'+loc(target)}
-    place();
-  });
-  addEventListener('scroll',place,{passive:true});
-  document.addEventListener('mouseleave',()=>{cur=null;box.style.display='none';tag.style.display='none'});
-});
-
-safe(()=>{
-  const b=document.getElementById('copy'),out=document.getElementById('copied');
-  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vpa.2007.vpa@gmail.com');out.textContent='Email copied.'}catch(e){out.textContent='Copy failed. Select the address above instead.'}});
-});
-}
-</script>
+<main id="projects">
+  <article class="feature wrap">
+    <div>
+      <div class="label">Featured project</div>
+      <h2>ESA-ADB Audit</h2>
+      <p class="tech">Python, pandas, FastAPI</p>
+      <p class="question">Can a satellite alert system learn which warnings to stop repeating without missing a real fault?</p>
+      <!-- ESA-RESULT -->
+      <p><strong>So far, no.</strong> The final test is still ahead.</p>
+      <!-- /ESA-RESULT -->
+      <p>I’m testing the idea on real satellite telemetry from ESA’s public anomaly detection benchmark. I count repeat alerts avoided and faults missed side by side, then compare the results with random choices.</p>
+      <p>The rules were written before measuring anything, and the final test runs just once.</p>
+      <p class="small">The idea for the memory system was mine. AI agents wrote the code, with me supervising. This is an independent project, unaffiliated with ESA and without its endorsement.</p>
+      <a class="out" href="https://github.com/vicennpacheco/esa-adb-audit">Explore ESA-ADB Audit on GitHub</a>
+    </div>
+    <svg class="orbit" preserveAspectRatio="xMidYMid slice" aria-hidden="true" viewBox="0 0 500 390">
+  <defs>
+    <linearGradient id="space" x2="0.5" y2="1"><stop stop-color="#122470"/><stop offset="1" stop-color="#2265de"/></linearGradient>
+    <pattern id="cells" width="17" height="17" patternUnits="userSpaceOnUse"><rect width="17" height="17" fill="#215bd3" stroke="#94dcff" stroke-width="1.2"/></pattern>
+    <path id="star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9" fill="#fff9c9"/>
+    <g id="wing"><path d="M32 0h130" stroke="#ffae47" stroke-width="9"/><rect x="69" y="-35" width="103" height="70" rx="2" stroke="#e1fcff" stroke-width="4" fill="url(#cells)"/></g>
+  </defs>
+  <path fill="url(#space)" d="M0 0h500v390H0z"/>
+  <g fill="#abdeff">
+    <circle cx="36" cy="75" r="2"/><circle cx="76" cy="151" r="1.6"/><circle cx="280" cy="47" r="2"/><circle cx="471" cy="54" r="1.5"/><circle cx="338" cy="194" r="2"/><circle cx="111" cy="47" r="2"/><circle cx="440" cy="198" r="2"/><circle cx="225" cy="272" r="1.5"/><circle cx="34" cy="283" r="2"/>
+  </g>
+  <use href="#star" x="158" y="69"/><use href="#star" x="418" y="141"/><use href="#star" x="53" y="196"/><use href="#star" x="322" y="235"/>
+  <ellipse cx="250" cy="176" rx="290" ry="81" transform="rotate(-31 250 176)" fill="none" stroke="#73b9ff" stroke-width="1.2" stroke-dasharray="6 6"/>
+  <path fill="#d4fcff" d="M-50 455Q123 201 570 274V430Z"/>
+  <path fill="#34b6f2" d="M-50 462Q123 210 570 283V480Z"/>
+  <path fill="#5edbc9" d="M146 312l51 10 54-5 24-19 48 7 52-9-18-19-40-3q-96 6-171 38m111 78 22-33 41-15 25-32 58 2 42-19 52 5 21 51-71 41Z"/>
+  <path fill="#edfcff" d="M57 371l99-30 30 1 70-10-66 16-69 7zm270-71 75-15 50 6-43 1zm36 76 72-26 40 4-42 5z"/>
+  <g transform="translate(239 157) rotate(-29)">
+    <use href="#wing"/><use href="#wing" transform="rotate(180)"/>
+    <rect x="-45" y="-43" width="90" height="91" rx="8" fill="#ffe998"/>
+    <path fill="#ffac35" d="M20-43h22q7 1 7 8v74q0 9-7 9H20Z"/>
+    <path fill="#ffcd55" d="m-45-39 65 43-65 41z"/>
+    <path fill="#fff" d="M-45-40q28-25 45-49l47 47Z"/>
+    <path fill="#a4c4ef" d="M0-89 20-40H47Z"/>
+    <circle cx="-11" cy="2" r="21" fill="#fff5c3"/><circle cx="-11" cy="2" r="15" fill="#25489a"/>
+    <path d="M-11 45v20" stroke="#ffb246" stroke-width="10"/>
+    <path fill="#f3fcff" d="M-54 91a45 30 0 0 1 90 0Z"/>
+    <ellipse cx="-9" cy="91" rx="45" ry="10" fill="#90c4f6"/>
+    <path d="M-9 90v25" stroke="#fff" stroke-width="4"/><circle cx="-9" cy="115" r="5" fill="#ffcc5e"/>
+  </g>
+</svg>
+  </article>
+  <section class="projects" aria-labelledby="more">
+    <div class="wrap">
+      <h2 id="more">More projects</h2>
+      <div class="group">
+        <article class="project">
+          <svg aria-hidden="true" viewBox="0 0 56 56"><rect width="56" height="56" rx="16" fill="#e1efff"/><path d="M28 17v11H15v11m13-11h13v11" fill="none" stroke="#1f54b7" stroke-width="3"/><g fill="#2860d8"><rect x="22" y="9" width="12" height="12" rx="3"/><rect x="9" y="34" width="12" height="12" rx="3"/><rect x="35" y="34" width="12" height="12" rx="3"/></g></svg>
+          <h3><a class="out" href="https://github.com/vicennpacheco/AST-Navigator-MCP">AST-Navigator-MCP</a></h3>
+          <p class="tech">TypeScript, Model Context Protocol</p>
+          <p>I built an MCP server that lets AI agents find their way through JavaScript and TypeScript repositories.</p>
+          <p>It follows the syntax tree, keeps access isolated and has 71 tests.</p>
+        </article>
+        <article class="project">
+          <svg aria-hidden="true" viewBox="0 0 56 56"><rect width="56" height="56" rx="16" fill="#fff1d2"/><path fill="#f3a419" d="M33 10a18 18 0 1 0 13 24A17 17 0 0 1 33 10"/><path d="m41 13 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#e67f23"/><path stroke="#884219" d="M16 31q3 4 6 0" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3><a class="out" href="https://github.com/vicennpacheco/baby-tracker">Nidly</a></h3>
+          <p class="tech">TypeScript, progressive web app</p>
+          <p>I made a progressive web app for families to log their baby’s day.</p>
+          <p>The MVP has been in production since October 2026. One family uses it on both iOS and Android.</p>
+        </article>
+        <article class="project">
+          <svg aria-hidden="true" viewBox="0 0 56 56"><rect width="56" height="56" rx="16" fill="#d3f6ef"/><g stroke="#09796b" stroke-width="3" fill="none" stroke-linecap="round"><rect x="10" y="13" width="34" height="27" rx="4"/><path d="M10 21h34"/><circle cx="34" cy="33" r="9" fill="#d3f6ef"/><path d="m41 40 6 6"/></g></svg>
+          <h3><a class="out" href="https://github.com/vicennpacheco/QA-Bot">QA-Bot</a></h3>
+          <p class="tech">TypeScript, Playwright, Node.js</p>
+          <p>I built a command-line tool that crawls websites and checks them, including pages behind a login.</p>
+          <p>It flags console errors, broken links and forms that fail.</p>
+        </article>
+      </div>
+      <section class="note">
+        <h3>III Malackathon at Universidad de Málaga</h3>
+        <p>Four of us took on the Mercedes-Benz challenge “Clustering the Star”. We compared K-Means with a Gaussian mixture model and checked stability with jackknife resampling. We used a Random Forest to explain the segments and built a Streamlit dashboard.</p>
+      </section>
+    </div>
+  </section>
+  <section class="studies wrap" id="education">
+    <h2>Education and skills</h2>
+    <div class="row">
+      <div>
+        <h3>Universidad de Málaga · <span class="date">2025–2029</span></h3>
+        <p>I’m in my second year of a B.Eng. in Software Engineering.</p>
+        <h3>Warsaw University of Technology · <span class="date">2027–2028</span></h3>
+        <p>I’ve been accepted for a full academic year through Erasmus+.</p>
+        <h3>Patoka High School, Illinois · <span class="date">May 2025</span></h3>
+        <p>US High School Diploma, GPA 4.0/4.0. Honor Roll, Excellence in Science and Best in Class.</p>
+        <h3>Languages</h3>
+        <p>Spanish is my native language. I have a C1 in English (Aptis ESOL, British Council, October 2026).</p>
+      </div>
+      <div>
+        <h3>Code</h3>
+        <p>Python, TypeScript, JavaScript, Java, C, SQL and R.</p>
+        <h3>Tools</h3>
+        <p>Playwright, Node.js, Git, pandas, scikit-learn, Streamlit, Azure Data Explorer, MCP servers and Claude Code.</p>
+        <h3>Certificates</h3>
+        <p>Claude Code 101<br>Anthropic · July 2026</p>
+        <p style="margin-top:12px">Intermediate Machine Learning<br>Kaggle · March 2026</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap bottom">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Vicente Pacheco Aguilera · Málaga, Spain</p>
+    </div>
+    <div class="links">
+        <a href="mailto:vpa.2007.vpa@gmail.com" class="email">vpa.2007.vpa@gmail.com</a>
+        <a class="out" href="https://github.com/vicennpacheco">GitHub</a>
+        <a class="out" href="https://www.linkedin.com/in/vicente-pacheco-aguilera-89a660393">LinkedIn</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
