@@ -1,6 +1,6 @@
 /* Shared text and controls for the four working examples. */
 .source { gap: .45em; margin-top: .9em }
-.stack { margin: .55em 0 1.15em; font-weight: 780; color: var(--teal) }
+.stack { margin: .55em 0 1.15em; font-weight: 780; color: #075357 }
 .about p + p:not(.stack), .research p + p:not(.stack, .answer) { margin-top: .82em }
 .choices, .asks, .pads { display: flex; flex-wrap: wrap; gap: .48em; margin-top: 1em }
 .choices button, .asks button, .pads button {
@@ -101,7 +101,14 @@
 .trial table { width: 100%; text-align: left; margin-top: 1em }
 .trial th, .trial td { padding: .45em; border-bottom: 1px solid #93d4fa }
 html:not(.still) .visible .events i { transition: transform .26s var(--ease) var(--delay) }
-@keyframes rise { from { transform: translate(-44%, 45%) rotate(-24deg) } to { transform: translate(22%, -5%) rotate(9deg) } }
+@keyframes rise {
+  from { transform: translate(-36%, 9%) rotate(-18deg) }
+  to { transform: translate(17%, -11%) rotate(10deg) }
+}
+@keyframes orbit-close {
+  from { transform: translate(-5%, -2%) rotate(-20deg) }
+  to { transform: translate(6%, -9%) rotate(12deg) }
+}
 @supports (animation-timeline: view()) {
   html:not(.still, .no-js) .satellite {
     animation: rise linear both;
@@ -112,7 +119,9 @@ html:not(.still) .visible .events i { transition: transform .26s var(--ease) var
 
 /* Dawn in the orange grove. */
 .grove {
-  background: linear-gradient(#234875, #e9947e 5%, #ffcf8d 10%, #fff0c8 21%, #ffefc0 84%, #fad38c);
+  --horizon: clamp(97px, 9.5vw, 165px);
+  background: url(dawn.svg) center top / max(100%, 840px) var(--horizon) no-repeat,
+    linear-gradient(#fff0c8 29%, #ffefc0 84%, #fad38c);
 }
 .file {
   display: grid;
@@ -120,7 +129,7 @@ html:not(.still) .visible .events i { transition: transform .26s var(--ease) var
   grid-template-rows: auto auto;
   align-items: center;
   gap: 0 6%;
-  padding: clamp(120px, 11vw, 190px) 0 clamp(58px, 5vw, 96px);
+  padding: calc(var(--horizon) + 32px) 0 clamp(74px, 6vw, 110px);
 }
 .file figure { grid-area: 1/1/3/2 }
 .file .about { align-self: end }
@@ -147,11 +156,11 @@ html:not(.no-js) .reply p { margin: 0 }
 html:not(.still) .visible .tree .lit.branch { stroke-dasharray: 1; animation: grow .45s var(--ease) both }
 
 /* Two phones on the sand and a test run out in the water. */
-.shore { background: #fad38c }
+.shore { background: #fad38c; overflow: visible }
 .shore::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -8% 0 0;
   background: url(shore.svg) center/100% 100% no-repeat;
   z-index: -1;
 }
@@ -217,7 +226,7 @@ html:not(.still) .visible .tree .lit.branch { stroke-dasharray: 1; animation: gr
 .synced, .found { font-weight: 720 }
 .bot { color: white }
 .bot .stack, .bot .source { color: #ffda84 }
-.chart { width: min(100%, 435px); margin: 1em auto .3em; overflow: visible }
+.chart { width: min(100%, 438px); margin: 1em auto .3em; overflow: visible }
 .course { fill: none; stroke: #9de7de; stroke-width: 3; stroke-dasharray: 3 10; stroke-linecap: round }
 .chart text { font-size: 22px; font-weight: 800; text-anchor: middle; fill: white; paint-order: stroke; stroke: #065773; stroke-width: 6; stroke-linejoin: round }
 .isle .flag { opacity: 0; transform: translateY(12px) }
@@ -230,19 +239,28 @@ html:not(.still) .visible .flag { transition: transform .27s var(--ease), opacit
 .hackathon { background: #ff9567; color: #381d21 }
 .challenge {
   display: grid;
-  grid-template-columns: 2fr 3fr;
+  grid-template-columns: 1fr 1.18fr;
   align-items: center;
   gap: 7%;
   padding-block: clamp(42px, 4vw, 78px);
 }
-.challenge h2 { font-size: clamp(36px, 3.65vw, 70px) }
-.challenge > div:first-child p { margin-top: .4em; font-weight: 720; font-size: 1.16em }
+.challenge > div:first-child {
+  background: url(postmark.svg) left center / 24% auto no-repeat;
+  padding: 1.25em 0 1.25em 28%;
+}
+.challenge h2 { font-size: clamp(31px, 3vw, 56px) }
+.challenge > div:first-child p { margin-top: .35em; font-weight: 750 }
 .challenge h3 { margin-bottom: .38em }
 .journey { background: linear-gradient(#b3e4eb, #def5ee 85%) }
 .passage { display: grid; grid-template-columns: 33% 65%; align-items: center; gap: 2% }
 .passage h2 { font-size: clamp(45px, 4.65vw, 84px) }
 .map { width: 100%; margin-top: 2.5em; overflow: visible }
-.land { fill: #fff9dc }
+.land {
+  fill: #fff9dc;
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent),
+    linear-gradient(transparent, black 20%, black 80%, transparent);
+  mask-composite: intersect;
+}
 .map text { font-size: 34px; font-weight: 850; fill: var(--deep); stroke: #fff9dc; paint-order: stroke; stroke-width: 7px; stroke-linejoin: round }
 .leg { fill: none; stroke: #056064; stroke-width: 5 }
 .to-come { stroke-dasharray: 9 10 }
@@ -266,6 +284,18 @@ html:not(.still) .visible .flag { transition: transform .27s var(--ease), opacit
 .kit h2 { font-size: clamp(42px, 4.1vw, 73px) }
 .kit dl { display: grid; gap: 1.25em 7%; grid-template-columns: 1fr 1.2fr }
 .kit dt { font-size: 1.15em; letter-spacing: -.03em; margin-bottom: .15em }
+.kit dl > div { position: relative; padding-left: 2.45em }
+.kit dt svg {
+  position: absolute;
+  width: 1.58em;
+  top: 0;
+  left: 0;
+  fill: none;
+  stroke: var(--teal);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+}
 
 footer {
   padding: min(6vw, 112px) 0 max(17vw, 170px);
@@ -302,7 +332,8 @@ footer .links { margin-top: 1.4em }
   .research { padding-right: 0 }
   .research h2, .research .stack { width: 64% }
   .research h2 { font-size: 6vw }
-  .trial .orbit { position: absolute; top: 2em; right: 0; width: 39%; margin: 0; height: auto; aspect-ratio: 2.3 }
+  html:not(.still, .no-js) .satellite { animation-name: orbit-close }
+  .trial .orbit { position: absolute; top: 1.8em; right: 0; width: 36%; margin: 0; height: auto; aspect-ratio: 2.3 }
   .trial, .events { width: 100% }
   .events { gap: .28em; max-width: 620px }
   .credits { grid-template-columns: 1fr 1fr }
@@ -327,9 +358,19 @@ footer .links { margin-top: 1.4em }
   .phones { margin: 0 0 1em }
   .phone { font-size: clamp(14px, 1.8vw, 17px) }
   .beach .source { align-self: start }
-  .bot { background: #075671 url(ripples.svg) repeat }
+  .bot { position: relative; background: #075671 url(ripples.svg) repeat }
+  .bot::before {
+    content: "";
+    position: absolute;
+    inset: -32px 0 auto;
+    height: 36px;
+    background: url(foam.svg) center / 100% 100% no-repeat;
+  }
+  .beach .family { padding-bottom: 70px }
+  .beach .bot { padding-top: 37px }
   .chart { margin-top: 0 }
-  .challenge { grid-template-columns: 1fr 1.3fr; gap: 5% }
+  .challenge { grid-template-columns: .86fr 1.14fr; gap: 5% }
+  .challenge > div:first-child { padding: 6.5em 0 0; background-position: left top; background-size: 6em }
   .kit { display: block }
   .kit h2 { margin-bottom: .72em }
   .passage { grid-template-columns: 36% 62%; padding-top: 1.7em }
@@ -345,7 +386,7 @@ footer .links { margin-top: 1.4em }
   .research h2 { font-size: clamp(30px, 8.6vw, 45px) }
   .research .stack { font-size: .92em }
   .research .question, .research .answer { font-size: 1.26em }
-  .trial .orbit { width: 27%; aspect-ratio: 1; top: 1.6em; right: -1.5% }
+  .trial .orbit { width: min(27%, 103px); aspect-ratio: 1; top: 1.6em; right: -1.5% }
   .orbit .satellite { width: 100%; left: 0 }
   .orbit .signal { display: none }
   .experiment { gap: 1.25em; padding-block: 2.3em 2em }
@@ -356,7 +397,7 @@ footer .links { margin-top: 1.4em }
   .events { gap: .24em .12em }
   .events i { border-width: 1.5px }
   .credits { grid-template-columns: auto; gap: .72em }
-  .file { padding: 89px 0 38px; display: block }
+  .file { padding: 116px 0 26px; display: block }
   .file figure { width: min(94%, 365px); margin: 1.4em auto }
   .file h2 { font-size: min(8.7vw, 46px) }
   .asks { display: grid; grid-template-columns: auto }
@@ -371,7 +412,9 @@ footer .links { margin-top: 1.4em }
   .pads button { padding-inline: .86em }
   .chart { width: min(100%, 368px) }
   .challenge { display: block; padding-block: 38px }
-  .challenge > div:first-child p { margin-top: .2em; font-size: 1em }
+  .challenge > div:first-child { background-position: left center; background-size: 22%; padding: 1em 0 1em 26% }
+  .challenge > div:first-child p { margin-top: .2em; font-size: .96em }
+  .challenge h2 { font-size: clamp(24px, 6.9vw, 40px) }
   .challenge h3 { margin-top: 1em }
   .passage { display: block; padding-top: 45px }
   .passage h2, .kit h2 { font-size: clamp(35px, 9.5vw, 55px) }

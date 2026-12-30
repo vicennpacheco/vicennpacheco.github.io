@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" preserveAspectRatio="none">
+  <linearGradient id="light">
+    <stop stop-color="#ffdc82" stop-opacity="0"/>
+    <stop offset=".65" stop-color="#ffdb78" stop-opacity=".25"/>
+    <stop offset="1" stop-color="#fff4a8" stop-opacity=".8"/>
+  </linearGradient>
+  <path d="M0 0 640 96v8L0 200Z" fill="url(#light)"/>
+</svg>

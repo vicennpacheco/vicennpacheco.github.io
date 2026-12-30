@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 166" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#234875"/><stop offset=".24" stop-color="#77688a"/>
+      <stop offset=".65" stop-color="#ffab74"/><stop offset="1" stop-color="#ffdc97"/>
+    </linearGradient>
+    <path id="pine" d="M-1 0v-22q-9-1-8-7-11-3-7-6 7-5 12-4 0-5 9-6 7 0 8 6 13 3 6 8 2 4-4 5L4-22 2 1z"/>
+    <path id="bird" d="M0 0q11 0 16 6Q25-1 33 0 23 3 16 10 5 1 0 0"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v166H0z"/>
+  <path d="M549 73q45-3 100-1l64 2H533zm344 3q60-8 128-7l47 4zm-71 33q14-9 138-6zM166 54q63-6 138-3z" fill="#fdbea2" opacity=".8"/>
+  <g fill="#364b69">
+    <use href="#bird" transform="translate(432 64) rotate(-13)"/>
+    <use href="#bird" transform="translate(470 38) rotate(5) scale(.64)"/>
+    <use href="#bird" transform="translate(509 63) scale(.49)"/>
+  </g>
+  <g fill="#ffefba">
+    <circle cx="727" cy="142" r="52"/>
+    <path d="M99 19h2v2h-2zm255 6h2v2h-2zm465 14h2v2h-2zm421-23h2v2h-2zm-562 2h3v3h-3z"/>
+  </g>
+  <path d="M0 78q98 12 171 10l53 13 76-5 24 6 138 14 29-8 73 13 70 17H0ZM742 137l107-16 95-1 30-10 89-11 60 6 78-14 40 5 147-24 52-14v80Z" fill="#bf7571"/>
+  <path d="M0 98q130-8 224 14l80 1 60 11 133 6 126 12H0Zm798 46 145-17 73 2 80-7 99-18 83 11 127-15 35-6v58Z" fill="#955e60"/>
+  <path fill="#ffe1a0" d="M441 148l126-14h333l133 14z"/>
+  <path d="M570 135h82l45 2-99 1zm194 4h106l-72 3Z" fill="#fff8d9"/>
+  <g fill="#724553">
+    <use href="#pine" transform="translate(34 110) scale(1.3)"/>
+    <use href="#pine" transform="translate(68 111) scale(.8)"/>
+    <use href="#pine" transform="translate(111 115) scale(1.6 1.1)"/>
+    <use href="#pine" transform="translate(180 127) scale(.7)"/>
+    <use href="#pine" transform="translate(1336 121) scale(1.1)"/>
+    <use href="#pine" transform="translate(1382 118) scale(1.4)"/>
+    <use href="#pine" transform="translate(1411 112)"/>
+    <path d="M0 99q166 13 229 32t231 21H0Zm998 53 130-16 57-3q76-15 255-32v57Z"/>
+  </g>
+  <path d="M0 122Q276 143 363 142T763 147Q1211 142 1440 124V170H0Z" fill="#fff0c8"/>
+</svg>

@@ -4,7 +4,7 @@
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const html = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  html.classList.remove("no-js");
+
 
   function harbour() {
     const sun = $(".sun");

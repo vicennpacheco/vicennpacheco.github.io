@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 880" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -70 1440 950" preserveAspectRatio="none">
   <defs>
     <linearGradient id="depth">
       <stop stop-color="#1f9196"/><stop offset=".18" stop-color="#075c74"/><stop offset="1" stop-color="#064966"/>
     </linearGradient>
-    <path id="break" d="M1440-6H777Q689 32 729 147T704 377Q665 452 730 540T712 727Q675 769 717 895H1440Z"/>
+    <path id="break" d="M1480-70C1203-5 903-52 777 0Q689 32 729 147T704 377Q665 452 730 540T712 727Q675 769 717 895H1440Z"/>
     <path id="sand" d="M14 4q13-9 27-4T62 3M5 10h10m35 6h21"/>
     <path id="ripple" d="M0 10q8-11 20-5t20-3M23 15q8-3 15-1"/>
     <path id="shell" d="M5 46Q-12 30-3 13q1-9 9-5 2-17 13-9 15-5 14 9 10 2 8 10Q50 36 20 48l-4 5-10-2Z"/>

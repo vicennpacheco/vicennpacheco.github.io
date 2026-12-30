@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <g fill="#ffc650" opacity=".8">
+    <g fill-opacity=".032">
+      <circle r="49"/><circle r="45"/><circle r="42"/><circle r="39"/>
+      <circle r="36"/><circle r="33"/><circle r="31"/><circle r="29"/>
+    </g>
+    <g fill="#ffe781" fill-opacity=".14">
+      <circle r="26"/><circle r="24"/><circle r="22"/><circle r="20"/>
+      <circle r="18"/><circle r="16"/><circle r="14"/><circle r="12"/>
+    </g>
+  </g>
+  <circle r="10" fill="#ffffad" fill-opacity=".32"/>
+  <circle r="7" fill="#fffcca"/>
+  <circle r="5" fill="#ffffee"/>
+</svg>

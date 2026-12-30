@@ -2,7 +2,7 @@
   font-family: Figtree;
   src: url(fonts/figtree.woff2) format("woff2");
   font-weight: 300 900;
-  font-display: swap;
+  font-display: block;
 }
 
 :root {
@@ -40,7 +40,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 img, svg { display: block; height: auto }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink) }
 .symbols { position: absolute }
-.no-js .js, .sr, .skip:not(:focus) {
+.sr, .skip:not(:focus) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -74,8 +74,8 @@ img, svg { display: block; height: auto }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url(grain.svg) repeat;
-  opacity: .14;
+  background: url(grain.webp) repeat;
+  opacity: .057;
 }
 @media (hover: hover) {
   .button:hover { transform: translateY(-3px) }
@@ -124,10 +124,11 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
 .intro h1, .intro p, .intro .links { pointer-events: auto; width: min(44vw, 750px) }
 .intro h1 { font-size: clamp(30px, 2.6vw, 48px); font-weight: 820 }
 .signature { display: block; position: relative; margin: -.28em 0 .45em -.32em }
-.signature img { width: 100% }
+.signature img { width: 100%; aspect-ratio: 720/253 }
 .signature .light { position: absolute; inset: 0; opacity: 0 }
 .intro p { max-width: 23em }
-.intro p + p { margin-top: .52em }
+.intro p + p { max-width: none; margin-top: .52em }
+.intro strong { vertical-align: top }
 .intro .links { margin-top: 1.4em; font-size: .82em }
 .intro .button { box-shadow: 0 4px 0 #107f86 }
 .art {
@@ -138,10 +139,11 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   aspect-ratio: 1440/800;
   pointer-events: none;
 }
-.art > *, .beam, .lamp { position: absolute }
+.art > * { position: absolute }
+.visible :is(.twilight, .starlight, .nocturne, .disk, .moon) { will-change: transform, opacity }
 .port, .clouds, .greenery, .sparkles { inset: 0; width: 100% }
 .clouds { fill: #fffbea; opacity: .9 }
-.flock { left: 49.4%; top: 18%; width: 10% }
+.flock { left: 50%; top: 20%; width: 9% }
 .twilight, .starlight, .nocturne, .lamp, .beam, .moon { opacity: 0 }
 .twilight, .starlight { position: absolute; inset: 0 }
 .twilight { background: linear-gradient(#fb9976 44%, #ffd785 88%) }
@@ -190,8 +192,7 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   height: 38%;
   right: 15.28%;
   top: 10.625%;
-  background: linear-gradient(90deg, transparent, #ffdb7840 65%, #fff4a8cc);
-  clip-path: polygon(0 0, 100% 48%, 100% 52%, 0 100%);
+  background: url(beam.svg) center/100% 100% no-repeat;
   transform-origin: right center;
 }
 .lamp {
@@ -200,11 +201,11 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   top: 29.625%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, #ffffdf 3%, #fff496cf 12%, #ffbb452e 44%, transparent 70%);
+  background: url(glow.svg) center/100% no-repeat;
 }
 .night .twilight, .night .starlight, .night .nocturne,
 .night .lamp, .night .beam, .night .moon { opacity: 1 }
-.night .disk { transform: translateY(118%); opacity: 0 }
+.night .disk { transform: translateY(111%); opacity: 0 }
 .night .moon { transform: scale(.68) }
 .night .clouds { opacity: .07 }
 .night .flock { opacity: 0; transform: translate(120%, -70%) }
@@ -234,11 +235,11 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
 
 @media (max-width: 1150px) {
   :root { --gutter: 5vw }
-  .intro h1, .intro p, .intro .links { width: 47vw }
+  .intro h1, .intro p, .intro .links { width: 46vw }
   .intro .links { gap: .85em }
   .intro .button { padding-inline: 1em }
   .sun { font-size: 16px }
-  .sun-label { top: -25%; right: 76% }
+  .sun-label { top: -25%; right: 67% }
   .arrow { top: -24% }
 }
 @media (max-width: 960px) {
@@ -266,7 +267,7 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   .brand { min-width: 44px }
   .brand span { display: none }
   .bar nav { gap: 4.3vw }
-  .intro { padding-block: 88px min(89vw, 470px); font-size: clamp(17px, 4.6vw, 20px) }
+  .intro { padding-block: 88px min(86vw, 460px); font-size: clamp(17px, 4.6vw, 20px) }
   .intro h1 { font-size: 26px }
   .intro h1, .intro p, .intro .links { width: 100% }
   .signature { width: min(101%, 450px); margin-block: -.25em .32em }
@@ -277,7 +278,7 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   .sailing { left: 46%; width: 27%; bottom: 3% }
   .flock { left: 45%; top: 40% }
   .sun { left: 55%; top: 27%; width: 23%; font-size: 15px }
-  .sun-label { top: -19%; right: 75% }
+  .sun-label { top: -19%; right: 72% }
   .arrow { top: -17%; right: 49%; width: 25%; transform: rotate(-8deg) }
   .shortcuts { display: grid; grid-template-columns: auto auto; column-gap: 6px; padding-block: 9px }
   .shortcuts a { min-height: 44px; font-size: clamp(14px, 3.9vw, 18px); gap: .38em }
@@ -313,11 +314,13 @@ html:not(.still) .visible {
 }
 html.night:not(.still) .visible {
   .starlight, .nocturne { transition-delay: .32s }
-  .intro, .sun, .signature .light { transition: color 0s .6s, opacity 0s .6s }
+  .intro, .sun, .signature .light { transition: color 0s .51s, opacity 0s .51s }
   .beam, .lamp { transition-delay: .66s }
   .moon { transition-delay: .4s }
 }
-html.night:not(.still) header:not(.past) { transition: color 0s .6s }
+html.night:not(.still) header:not(.past) { transition: color 0s .51s }
+html:not(.night, .still) header:not(.past),
+html:not(.night, .still) .visible :is(.intro, .sun, .signature .light) { transition: color 0s .16s, opacity 0s .16s }
 html:not(.still, .night) .visible {
   .twilight { transition-delay: .27s }
   .disk { transition-delay: .21s }
@@ -340,6 +343,3 @@ html:not(.still, .night) .visible {
 .no-js header { position: relative }
 .no-js .sun { opacity: 1 }
 .still *, .no-js * { transition: none !important; animation: none !important }
-@media (max-width: 740px) {
-  .intro { padding-bottom: min(86vw, 460px) }
-}
