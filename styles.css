@@ -154,6 +154,9 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   inset: 0;
   background: url(stars.svg) repeat;
   pointer-events: none;
+  /* Keep stars off the menu and the text column. */
+  mask: linear-gradient(to right, #000 4%, transparent 7%, transparent 50%, #000 57%), linear-gradient(transparent 76px, #000 96px);
+  mask-composite: intersect;
 }
 .sun {
   position: absolute;
@@ -262,6 +265,8 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   .shortcuts { justify-content: space-between }
 }
 @media (max-width: 740px) {
+  .stars::before { mask: linear-gradient(transparent 48%, #000 56%) }
+  footer.stars::before { mask: linear-gradient(transparent 60%, #000 66%) }
   :root { --bar: 64px }
   .bar { font-size: 15px }
   .brand { min-width: 44px }
