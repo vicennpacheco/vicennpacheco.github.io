@@ -164,7 +164,7 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   font-size: min(1.27vw, 23px);
 }
 .sun-label, .arrow { position: absolute; transform: rotate(-8deg) }
-.sun-label { right: 80%; top: -19%; white-space: nowrap; letter-spacing: -.02em }
+.sun-label { right: 80%; top: -19%; white-space: nowrap; letter-spacing: -.02em; width: 7em; text-align: right }
 .arrow { width: 26%; top: -19%; right: 52% }
 .disk, .moon { position: absolute; inset: 0; border-radius: 50% }
 .disk { background: linear-gradient(#ffca36, #ffa032 52%, #ff6439); box-shadow: 0 0 70px #ffcd5255 }
@@ -208,7 +208,7 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
 .night .moon { transform: scale(.68) }
 .night .clouds { opacity: .07 }
 .night .flock { opacity: 0; transform: translate(120%, -70%) }
-.night .greenery { filter: brightness(.64) }
+.night .greenery { opacity: .73 }
 .night .intro, .night .sun, .night header:not(.past) { color: var(--paper) }
 .night .intro .button { background: var(--sun); color: var(--deep); box-shadow: none }
 .night .signature .light { opacity: 1 }
@@ -238,7 +238,7 @@ header.past { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 #
   .intro .links { gap: .85em }
   .intro .button { padding-inline: 1em }
   .sun { font-size: 16px }
-  .sun-label { top: -25% }
+  .sun-label { top: -25%; right: 76% }
   .arrow { top: -24% }
 }
 @media (max-width: 960px) {
@@ -317,7 +317,7 @@ html.night:not(.still) .visible {
   .beam, .lamp { transition-delay: .66s }
   .moon { transition-delay: .4s }
 }
-html.night:not(.still) header { transition: color 0s .6s }
+html.night:not(.still) header:not(.past) { transition: color 0s .6s }
 html:not(.still, .night) .visible {
   .twilight { transition-delay: .27s }
   .disk { transition-delay: .21s }

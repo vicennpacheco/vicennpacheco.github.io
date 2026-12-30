@@ -227,7 +227,7 @@ html:not(.still) .visible .flag { transition: transform .27s var(--ease), opacit
 .run { min-width: 12em }
 
 /* The university challenge, the two legs of the trip, and the return to Málaga. */
-.hackathon { background: #e85a36; color: #381d21; box-shadow: inset 0 0 0 100vw #ff9567 }
+.hackathon { background: #ff9567; color: #381d21 }
 .challenge {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -285,7 +285,7 @@ footer .art::before {
   background: linear-gradient(#166487, var(--deep));
 }
 footer p { margin: 1em 0; max-width: 24em; font-size: 1.15em }
-.address { font-size: clamp(26px, 3.5vw, 64px); letter-spacing: -.04em; font-weight: 830; color: #ffcf69 }
+.address { display: inline-flex; align-items: center; min-height: 46px; font-size: clamp(26px, 3.5vw, 64px); letter-spacing: -.04em; font-weight: 830; color: #ffcf69 }
 footer .links { margin-top: 1.4em }
 .copy { background: var(--paper); color: var(--deep); padding-block: .6em; min-width: 8em }
 
@@ -395,3 +395,15 @@ footer .links { margin-top: 1.4em }
   .choices button { font-size: 14px }
   footer .links { gap: .72em }
 }
+
+/* Feedback stays close to the control, even on the smallest phones. */
+html:not(.no-js) .verdict { min-height: 2.6em }
+.synced { min-height: 2.7em }
+@keyframes arrive { from { transform: scale(.85); opacity: .25 } }
+@keyframes send {
+  0% { transform: translateX(-100%) scale(.55); opacity: 0 }
+  35% { opacity: 1 }
+  100% { transform: translateX(100%) scale(.9); opacity: 0 }
+}
+html:not(.still) .visible .fresh { animation: arrive .4s var(--ease) }
+html:not(.still) .visible .sending span { animation: send .45s var(--ease) }
