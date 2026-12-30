@@ -4,7 +4,7 @@
   // Single place to configure the Cloudflare Worker endpoint (e.g.
   // "https://ask-the-lighthouse.<subdomain>.workers.dev/ask").
   // Leave empty until deployed; also add its origin to connect-src in index.html CSP.
-  const WORKER_URL = "";
+  const WORKER_URL = "https://ask-the-lighthouse.vicennpacheco.workers.dev/ask";
 
   const CONTACT_EMAIL = "vpa.2007.vpa@gmail.com";
   const CONTACT_MAILTO = "mailto:" + CONTACT_EMAIL;
@@ -39,7 +39,7 @@
       label: "Why did ESA-ADB Audit fail?",
       cards: [
         {
-          text: "ESA-ADB Audit failed its own final test by one fault. On seven held-out years of Mission1 telemetry, run once under frozen rules, it avoided 13 of 17 repeated alerts (goal ≥ 9, and 0 of 2,000 random trials did as well), but hid 2 of 36 real faults against a limit of 1.",
+          text: "ESA-ADB Audit failed its own final test by one fault. It avoided 13 of 17 repeated alerts, when the goal was at least 9. But it hid 2 of 36 real faults, and the limit was 1. The rules were set before the test, which ran just once.",
           link: {
             url: "https://github.com/vicennpacheco/esa-adb-audit",
             label: "View ESA-ADB Audit on GitHub",
@@ -56,14 +56,14 @@
       label: "What does AST-Navigator-MCP do?",
       cards: [
         {
-          text: "AST-Navigator-MCP is a TypeScript MCP server (Tree-sitter 0.25) that lets LLM agents navigate JS/TS repositories through their syntax tree via three read-only tools: get_file_structure, find_definition and analyze_dependencies.",
+          text: "AST-Navigator-MCP helps AI agents find their way through JavaScript and TypeScript repositories. It follows the syntax tree, so the agent reads only the lines it needs instead of whole files.",
           link: {
             url: "https://github.com/vicennpacheco/AST-Navigator-MCP",
             label: "View AST-Navigator-MCP on GitHub",
           },
         },
         {
-          text: "Access is isolated by a canonical-path sandbox without existence oracles, single-handle reads and a flood-resistant stdio transport, verified by 71 tests across 13 suites and mutation testing.",
+          text: "It is an MCP server written in TypeScript. Its tools are read-only, access is isolated and it has 71 tests.",
           link: null,
         },
       ],
@@ -73,14 +73,14 @@
       label: "Nidly & QA-Bot in brief",
       cards: [
         {
-          text: "Nidly (baby-tracker) is a real-time baby-tracking PWA (Next.js 16, React 19, TypeScript, Prisma 7, Supabase EU, 545 tests). Its MVP has been in production since 2026-10-10 with one real family on iOS and Android; it never gives medical diagnoses.",
+          text: "Nidly is an app for families to log their baby’s day. What one person logs shows up on everyone else’s phone. The MVP has been in production since October 2026, and one family uses it on iOS and Android.",
           link: {
             url: "https://github.com/vicennpacheco/baby-tracker",
             label: "View Nidly (baby-tracker) on GitHub",
           },
         },
         {
-          text: "QA-Bot is a TypeScript and Playwright CLI tool that crawls sites—including pages behind a login—captures console errors and HTTP ≥ 400 responses, and tests forms in isolated browser contexts.",
+          text: "QA-Bot is a command-line tool that crawls websites, including pages behind a login. It flags console errors, broken links and forms that fail.",
           link: {
             url: "https://github.com/vicennpacheco/QA-Bot",
             label: "View QA-Bot on GitHub",
@@ -348,8 +348,12 @@
         event.preventDefault();
         if (busy) return;
 
-        // Normalize whitespace to single spaces and strip control chars before sending.
-        const raw = inputEl.value.normalize("NFC").replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ").trim();
+        // Normalize whitespace to single spaces and strip characters the Worker rejects.
+        const raw = inputEl.value
+          .normalize("NFC")
+          .replace(/[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g, "")
+          .replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ")
+          .trim();
         if (!raw) {
           const entry = el("div", "lh-entry");
           const st = el("p", "lh-status", "Write a short question first, or pick one of the quick questions.");
