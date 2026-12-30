@@ -5,7 +5,6 @@
   const html = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-
   function harbour() {
     const sun = $(".sun");
     sun.disabled = false;
@@ -13,13 +12,13 @@
     const poster = $(".harbour");
     function setNight(night) {
       html.classList.toggle("night", night);
-      $(".sun-label").textContent = night ? "Bring back day" : "Set the sun";
+      $(".sun-label").textContent = night ? "Raise the sun" : "Set the sun";
     }
     sun.addEventListener("click", () => setNight(!html.classList.contains("night")));
     let pastSun = false;
     function scroll() {
-      header.classList.toggle("past", scrollY > 24);
       const sunset = scrollY > poster.offsetHeight * .24;
+      header.classList.toggle("past", scrollY > 24);
       if (pastSun !== sunset) {
         pastSun = sunset;
         if (!html.classList.contains("still")) setNight(sunset);
@@ -47,7 +46,7 @@
         entry.target.dispatchEvent(new Event("visibility"));
       }
     });
-    all(".print").forEach(scene => observer.observe(scene));
+    all(".print, .bot").forEach(scene => observer.observe(scene));
   }
 
   function audit() {
@@ -143,6 +142,7 @@
   }
 
   function islands() {
+    const bot = $(".bot");
     const stops = all(".isle");
     const findings = [
       "Home works.",
@@ -180,16 +180,19 @@
       cancelAnimationFrame(frame);
       if (next === undefined || next === stops.length) return;
       lastTime = null;
-      if (html.classList.contains("still")) place(1);
-      else if ($(".shore").classList.contains("visible")) frame = requestAnimationFrame(sail);
+      if (!html.classList.contains("still") && bot.classList.contains("visible")) {
+        frame = requestAnimationFrame(sail);
+      }
     }
     run.addEventListener("click", () => {
       stops.forEach(isle => isle.classList.remove("seen"));
       run.textContent = "Restart check";
-      elapsed = next = 0;
-      update();
+      elapsed = 0;
+      next = 0;
+      if (html.classList.contains("still")) place(1);
+      else update();
     });
-    $(".shore").addEventListener("visibility", update);
+    bot.addEventListener("visibility", update);
     document.addEventListener("motion", update);
   }
 
@@ -230,6 +233,23 @@
   }
 
   function contact() {
+    const footer = $("footer");
+    const lamp = $(".lamp", footer);
+    const beam = $(".beam", footer);
+    footer.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || html.classList.contains("still")) return;
+      const rect = lamp.getBoundingClientRect();
+      const dx = rect.x + rect.width / 2 - event.clientX;
+      const dy = rect.y + rect.height / 2 - event.clientY;
+      const angle = Math.atan2(dy, Math.max(dx, 1)) * 180 / Math.PI;
+      beam.classList.add("aimed");
+      beam.style.transform = "rotate(" + Math.max(-14, Math.min(20, angle)) + "deg)";
+    });
+    footer.addEventListener("pointerleave", () => {
+      beam.classList.remove("aimed");
+      beam.style.removeProperty("transform");
+    });
+
     const copy = $(".copy");
     const address = $(".address");
     const status = $(".copy-status");
@@ -239,6 +259,7 @@
       try {
         await navigator.clipboard.writeText(address.textContent);
         copy.textContent = "Copied!";
+        lamp.classList.add("flash");
         status.textContent = "Email address copied.";
       } catch {
         const selection = getSelection();
@@ -248,6 +269,7 @@
       }
       timer = setTimeout(() => {
         copy.textContent = "Copy email";
+        lamp.classList.remove("flash");
         status.textContent = "";
       }, 2200);
     });

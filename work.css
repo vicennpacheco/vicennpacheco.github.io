@@ -450,3 +450,17 @@ html:not(.no-js) .verdict { min-height: 2.6em }
 }
 html:not(.still) .visible .fresh { animation: arrive .4s var(--ease) }
 html:not(.still) .visible .sending span { animation: send .45s var(--ease) }
+
+/* Point at the bay or send a flash from the copy button. */
+html footer.visible .beam.aimed {
+  animation: none;
+  transition: transform .18s ease-out;
+}
+@keyframes flash {
+  50% { transform: translate(-50%, -50%) scale(1.7) }
+}
+footer.visible .lamp.flash { animation: flash .52s var(--ease) }
+
+@media (min-width: 961px) {
+  .beach article:target h2 { text-decoration: underline wavy; text-underline-offset: .15em; text-decoration-thickness: .055em }
+}
