@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800">
+  <title>La Farola and the rooftops of Málaga</title>
+  <style>
+    .port {
+      --ridge:#79b9bf; --hill:#4297a4; --slope:#21778a; --rock:#155570; --ink:#073651;
+      --roof:#e35b32; --tile:#a43c30; --stone:#ffc173; --gold:#ed8846; --shade:#80b8bf;
+      --lime:#fff9dd; --stucco:#ffdda0; --sun:#ffe47c; --glass:#154f66; --leaf:#147661;
+      --pine:#075361; --agate:#06354a; --sea:#18b0b1; --wave:#8be1d2; --surf:#fff5d5;
+    }
+    #night:target ~ .port {
+      --ridge:#476098; --hill:#364e88; --slope:#203e70; --rock:#152e59; --ink:#081e38;
+      --roof:#814056; --tile:#562e50; --stone:#ae828b; --gold:#986076; --shade:#3a5787;
+      --lime:#9bc4de; --stucco:#6d85b0; --sun:#ffbf59; --glass:#ffe59a; --leaf:#145064;
+      --pine:#0c3451; --agate:#061e38; --sea:#166487; --wave:#347d9b; --surf:#f5bc84;
+    }
+    #night:target ~ .port .windows {opacity:1}
+    .windows {opacity:0}
+  </style>
+  <g id="night"/>
+  <g class="port">
+    <defs>
+      <linearGradient id="tide" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="var(--sea)"/><stop offset="1" stop-color="#072e49"/>
+      </linearGradient>
+      <g id="house">
+        <path fill="var(--stucco)" d="M0 0h46v34H0z"/>
+        <path fill="var(--lime)" d="M0 0h27v34H0z"/>
+        <path fill="var(--roof)" d="m-4 0 8-7h25l5 7z"/>
+        <path fill="var(--tile)" d="M28-7h12l9 7H33z"/>
+        <path stroke="var(--glass)" stroke-width="4" d="M7 6v7m9-7v7m-9 5v6m9-6v6m19-18v7"/>
+        <path stroke="var(--gold)" stroke-width="2" d="M4 13h16M4 24h16"/>
+      </g>
+      <g id="street">
+        <use href="#house" x="6" y="12"/><use href="#house" x="51" y="5"/>
+        <use href="#house" x="95" y="-6"/><use href="#house" x="138" y="2"/>
+        <path d="M11 45V29h69V18h32v29zM115 46V14h45v4h27v25z" fill="var(--stone)"/>
+        <path d="M5 46V32h39v14M95 46V25h33v21M136 46V24h45v22" fill="var(--lime)"/>
+        <path d="M14 37h27m47-12h14m17-16h18m2 22h39" stroke="var(--glass)" stroke-width="5" stroke-dasharray="3 5"/>
+      </g>
+      <g id="pines">
+        <path d="M-2 2c-7-8 7-14 16-14-1-8 9-11 20-9 2-17 42-17 48 0 20 1 32 8 26 19Q126-7 130 2Z"/>
+        <path d="m32-5 3-37 3 33m43-9 4-38 2 45"/>
+      </g>
+      <g id="palm">
+        <path d="M-4 4Q6-67 0-128Q9-102 5 4Z"/>
+        <path d="M1-121q-23-15-58 5 8-15 28-17l-3-3q15-4 31 9-10-19-46-21 17-9 29-3l-2-5q17 4 23 30-3-24 18-40l-1 6 8-3q-17 14-22 35 15-26 46-18l-7 2q6-1 14 5-33-2-51 16 15-9 30-4l-3 3q17-1 25 21-20-17-52-16 31 2 36 34l-8-7 1 6Q23-108 4-117q17 16 9 44l-4-10-2 8q-5-8-6-38-6 10-19 31l-2-7-7 6q1-23 23-35-27 4-44 26l4-13-7 4q12-25 52-20"/>
+      </g>
+      <g id="arch">
+        <path fill="var(--tile)" d="M-5 0v-12a5 7 0 0 1 10 0V0Z"/>
+        <path fill="var(--glass)" d="M-3 0v-10a3 5 0 0 1 6 0V0Z"/>
+      </g>
+      <g id="tower">
+        <path fill="var(--gold)" d="M-18 0v-69h5v-23h26v23h5V0"/>
+        <path fill="var(--stone)" d="M-18-1v-66h24v-25h-19v24h-5V0"/>
+        <g fill="var(--lime)">
+          <path d="M-21-26h42v5h-42zm0-40h42v4h-42zm4-29h34v5h-34zm0 22h34v3h-34z"/>
+          <path d="M-18-66l1-17 3 17h-2v42h-2zm21 0 2-16 2 16V0H3zm12 0 2-15 1 15V0h-3z"/>
+        </g>
+        <path fill="var(--tile)" d="M-12-95q0-12 10-18v-6h4v6q11 6 11 18"/>
+        <path d="M-10-95q0-11 8-16l3 16z" fill="var(--roof)"/>
+        <use href="#arch" x="-6" y="-34"/><use href="#arch" x="-4" y="-73"/>
+        <circle cx="-6" cy="-55" r="5" fill="var(--lime)"/>
+        <path stroke="var(--tile)" stroke-width="1.5" d="M-6-59v5h3M0-118v-9m-3 3h6"/>
+      </g>
+    </defs>
+
+    <!-- The ridge, Gibralfaro and hillside terraces. -->
+    <path fill="var(--ridge)" d="M413 647Q527 620 636 575L696 550 739 548 803 507 847 496 889 471 966 455 1030 420 1086 411 1161 354 1216 350 1315 302 1340 303 1440 272V651Z"/>
+    <path fill="var(--hill)" d="m519 632 171-47 62-29 88-26 50-30 47-8 61-39 49-6q66-2 150-71l92-7 83-39 68-4v325H519Z"/>
+    <path fill="var(--slope)" d="m615 633 109-19 80-57 105-22 41-28 94-20q72-65 149-65l115-26 67-37 65-10v300H615Z"/>
+    <g fill="var(--rock)">
+      <use href="#pines" transform="translate(957 527) scale(.8)"/>
+      <use href="#pines" transform="translate(1020 511) scale(.67)"/>
+      <use href="#pines" transform="translate(1160 465) scale(1.3)"/>
+      <use href="#pines" transform="translate(1306 429) scale(1.4)"/>
+    </g>
+    <path fill="var(--stone)" d="M983 485v-9h7v4h10v-12h10v3h11v-4h5v-7h10v3h15v-10h8v4h4v-8h8v6h7v-4h5v-7h11v13l7 7-28-3-40 11-27 10z"/>
+    <path d="M1340 393v-10h7v2h12v-8h21v-8h7v3h14v-6h11v-6h13v-2h15v28z" fill="var(--stucco)"/>
+    <use href="#street" transform="translate(857 535) scale(.61)"/>
+    <use href="#street" transform="translate(966 531) scale(.73)"/>
+    <use href="#street" transform="translate(1082 494) scale(.65)"/>
+    <use href="#street" transform="translate(1276 455) scale(.84)"/>
+    <path fill="var(--rock)" d="m609 622 192-50 77 5 91-25 121-16 153-59 197-9v188H600Z"/>
+    <use href="#street" transform="translate(592 606) scale(.56)"/>
+    <use href="#street" transform="translate(692 583) scale(.7)"/>
+    <use href="#street" transform="translate(954 567) scale(.84)"/>
+
+    <!-- A single finished bell tower above the roofs. -->
+    <g transform="translate(806 578) scale(1.18)">
+      <path fill="var(--stone)" d="M-46 30V-6L-27-16H-5V-39H38V-22H58V-35H85V28Z"/>
+      <path fill="var(--gold)" d="M39 22v-45h24v-7h22v52m-95 0v-55h17V9"/>
+      <path fill="var(--roof)" d="M3-21 32-35 62-20H3ZM-51-7l19-14H-6L9-6Z"/>
+      <path fill="var(--lime)" d="M-20 1h93v5h-93zm23-22h77v4H3zm-54 15h47v3h-47zM11 5v-22h4V5m33 0v-22h4V5"/>
+      <use href="#arch" x="24" y="1"/><use href="#arch" x="39" y="1"/>
+      <use href="#tower"/>
+      <path fill="var(--lime)" d="m55-31 2-13 3 13h16l3-12 2 12h5v4H54Z"/>
+    </g>
+    <use href="#street" transform="translate(710 608) scale(.76)"/>
+    <use href="#street" transform="translate(850 606) scale(.88)"/>
+    <use href="#street" transform="translate(1004 588) scale(.72)"/>
+    <path fill="var(--pine)" d="M719 645q89-24 121-14 54-45 133-30 87-24 176-27l291-22v99Z"/>
+    <g fill="var(--pine)">
+      <use href="#pines" transform="translate(899 617) scale(.7)"/>
+      <use href="#palm" transform="translate(981 617) scale(.54) rotate(-8)"/>
+      <use href="#palm" transform="translate(1005 615) scale(.37) rotate(9)"/>
+      <use href="#palm" transform="translate(1051 604) scale(.74) rotate(7)"/>
+      <use href="#palm" transform="translate(1026 600) scale(.45)"/>
+      <use href="#palm" transform="translate(1382 571) scale(1.11) rotate(-8)"/>
+    </g>
+
+    <!-- La Farola. The lantern is the pivot of the beam at (1220, 237). -->
+    <g transform="translate(1220 237)">
+      <path d="M0-41v-39m-9 10H9" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M-31-16q2-23 27-27l2-9h4l3 9q22 4 25 27Z" fill="var(--ink)"/>
+      <path d="M-26-19q3-16 21-20-10 5-12 20Z" fill="var(--shade)"/>
+      <path fill="var(--ink)" d="M-27-14h54v38h-54z"/>
+      <path fill="var(--glass)" d="M-22-12h43v27h-43z"/>
+      <path fill="var(--sun)" d="M-10-12h20v27h-20Z"/>
+      <path d="M-12-15v32M11-15v32M-36 19H36M-34-16h68" stroke="var(--ink)" stroke-width="5"/>
+      <path d="M-34 60-55 307H55L33 60Z" fill="var(--shade)"/>
+      <path d="m-34 60-21 245H6L3 60Z" fill="var(--lime)"/>
+      <path d="m-34 60-1 15 38 16 32-6-2-26Z" fill="var(--stone)"/>
+      <path d="M-39 21h78v31h-78z" fill="var(--lime)"/>
+      <path d="M0 21h39v31H0z" fill="var(--shade)"/>
+      <path d="M-54 48H54L36 68H-36Z" fill="var(--ink)"/>
+      <path d="M-52 48V29H52V48M-52 38H52M-11 24v24M11 24v24" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M-47 38h91" fill="none" stroke="var(--ink)" stroke-width="19" stroke-dasharray="2 8"/>
+      <path d="M-8 119h16m-16 63h16m-16 65h16" stroke="var(--ink)" stroke-width="30"/>
+      <path d="M-6 120H6m-12 63H6m-12 65H6" stroke="var(--glass)" stroke-width="24"/>
+      <path d="M-18 134h36m-36 63h36m-36 65h36" stroke="var(--rock)" stroke-width="4"/>
+      <path d="M-125 300H112v65h-237z" fill="var(--lime)"/>
+      <path d="M25 300h87v65H25z" fill="var(--stone)"/>
+      <path d="m-132 301 16-17H86l34 17Z" fill="var(--roof)"/>
+      <path d="M26 301 13 284H86l34 17Z" fill="var(--tile)"/>
+      <path d="M-109 317H19m22 0h62m-212 24H19m22 0h62" stroke="var(--glass)" stroke-dasharray="7 12" stroke-width="14"/>
+      <path d="M-25 361v-42a13 13 0 1 1 26 0v42" fill="var(--ink)"/>
+      <path d="M-126 353h242v9h-242z" fill="var(--gold)"/>
+      <path fill="var(--stucco)" d="M-116 284v-9h5v9m11 0v-12h6v12m173 0v-9h6v9"/>
+    </g>
+    <g fill="var(--agate)">
+      <use href="#palm" transform="translate(1400 607) scale(1.86) rotate(5)"/>
+      <use href="#palm" transform="translate(1364 603) scale(1.21) rotate(-8)"/>
+      <use href="#pines" transform="translate(1305 584) scale(1.72)"/>
+      <use href="#pines" transform="translate(1296 601) scale(.92)"/>
+      <use href="#palm" transform="translate(1087 618) scale(.58) rotate(8)"/>
+    </g>
+    <path d="m893 644 187-41 131-9 229-23v89Z" fill="var(--rock)"/>
+    <path d="m954 636 188-38 298-14v34l-254-4Z" fill="var(--gold)"/>
+    <path d="m1118 604 202-12 120 2v40Z" fill="var(--stone)"/>
+    <path d="M1142 593h198m-196-12h196" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M1141 587h200" stroke="var(--ink)" stroke-width="14" stroke-dasharray="2 12"/>
+    <path d="m881 648 64-16 46-2 113-20 76 1 95-5 41 1 124-9v53Z" fill="var(--ink)"/>
+    <path d="M935 636h24l21-4h39l-57 8h-25zm135-12 41-9h24l-24 8zm197-7h76l-32 6zm-132 20 65-10 68 3z" fill="var(--rock)"/>
+
+    <!-- Ripples, long reflections and lights along the breakwater. -->
+    <path d="M0 644h1440v156H0z" fill="url(#tide)"/>
+    <path d="M0 644h753l-101 3 26 2H460l-94-1H0Z" fill="var(--wave)"/>
+    <path d="M721 645h719v45l-73-2 25-6-213-2 68-7-209 2 44-5-215-5 37-3-99-4 172-5z" fill="var(--ink)" opacity=".67"/>
+    <path fill="var(--wave)" opacity=".67" d="M0 660q150-5 310-5l-41 3 197 1-114 3-99-2-78 3-6 3H0Zm184 25 156 2-57 2h-85l-45 3H13Zm160-15 119-5 126 2-20 6 99 2-209 3 25-5-184 1Zm180 25 279-8 17-4 86-3 66 8-236 7-5 3Zm550 6 71-5 239 4-36 3-183-2-62 6Zm-106 28 282-8 34 3-218 8-103-2ZM0 726l68-7 244 2-59 8z"/>
+    <path fill="var(--surf)" d="M474 651h148l-80 2zM47 679l97-4-4 3 133 1-166 2zm248 26 94-5 34 2-74 3zm157-16 153-2-56 4zm311 10 119-4-24 4 61 2-115 2zm276-15 136-2-33 4-85 1zm186-26h83l-34 2-1 3-49-2zm-6 14h64l-75 3zm11 22 89-3-73 7zm-283-29 69 1-44 3zm-241-3 90-1-60 3zm-367 76 89-6 22 3-109 4Zm450-6 96-5-42 6zm-731 13 111-6-9 5z"/>
+    <path fill="var(--rock)" d="M545 703q174-15 239 6l116 3-209 6-192-9zm-541-8 176 7-98 6-82-9zm863 21 168-11 39 5-86 10zM33 751l104-5 179 9-79 4-32-3z"/>
+    <g class="windows" fill="#ffda76">
+      <path d="M1218 648h48l-14 3-34 1zm-61 8h75l-48 5-51-2zm41 12h72l-28 4h-43zm-34 12h86l-84 5zm90 8h58l-76 6zm-11 18h32l-72 7z"/>
+      <path stroke="#ffda76" stroke-dasharray="5 6 8 15 3 12" stroke-width="3" d="M648 625h111m19-8h70m5-6h45m-12-12h84m-74-21h194m-99-21h83m-73-21h115m19 83h208m-293 7h172"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 226">
+  <title>Lateen sail in the bay</title>
+  <path fill="#052f45" opacity=".58" d="M32 193q58-1 135-3l112-5-4 5-102 5 61 5-81 6-84-5 34-3z"/>
+  <path fill="#ffb356" d="m93 195 103-2-29 3-3 3-65-1zM74 202h65l-12 3zm54 7h66l-56 4z"/>
+  <path fill="none" stroke="#092e44" d="M100 178 145 22l87 145M66 158l99 16 111-28" stroke-width="1.5"/>
+  <path d="M142 174 145 18m-65 112L247 6" stroke="#10384a" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#ec4c2b" d="M145 18q-8 7-39 6l12 4-6 7 33-5Z"/>
+  <path fill="#fff9db" d="M87 130 241 15Q214 83 234 154Q139 134 87 130"/>
+  <path fill="#ffe1a0" d="m87 130 152-113-87 84-32 31Z"/>
+  <path fill="#f35a31" d="M135 94 239 17Q218 64 206 148L173 142Q186 85 208 51L130 126l-17-1Z"/>
+  <path fill="#fcf5d3" d="M65 152q47-40 73-98L104 156Z"/>
+  <path fill="#ffd185" d="m91 154 47-100-34 102Z"/>
+  <path d="M83 146q-3 37 31 44h109l50-28-3-7-39 9-115 2z" fill="#072e49"/>
+  <path d="m89 157 45 12 96-3 40-12-9 10-42 12-110-1z" fill="#e24f2e"/>
+  <path d="M68 151q91 39 212 1" stroke="#ffd274" stroke-width="4" fill="none"/>
+  <path fill="#fef8e4" d="m115 174 118-1-11 5-104 1Z"/>
+  <path d="m50 187 38-3 41 6-56 1zm142 4 25-2 14-7 11 2 17-11-3 9 23-5 15 3-31 6Z" fill="#fffadf"/>
+  <path fill="#093448" d="M172 171v-10q0-12 7-11-5-2-3-8t9 3q0 4-4 5l7 10 14 3-1 3-19-2Z"/>
+</svg>
