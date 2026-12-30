@@ -47,8 +47,10 @@
   transition: transform .22s var(--ease, ease), background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
 
-.lh-launcher:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .lh-launcher:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .lh-launcher:active {
@@ -217,10 +219,12 @@
   line-height: 1;
 }
 
-.lh-close:hover {
-  background: var(--lh-sun);
-  border-color: var(--lh-sun);
-  color: var(--lh-deep);
+@media (hover: hover) {
+  .lh-close:hover {
+    background: var(--lh-sun);
+    border-color: var(--lh-sun);
+    color: var(--lh-deep);
+  }
 }
 
 .lh-body {
@@ -352,10 +356,12 @@
   transition: background-color .16s ease, color .16s ease, border-color .16s ease;
 }
 
-.lh-preset:hover {
-  background: var(--lh-deep);
-  border-color: var(--lh-deep);
-  color: var(--lh-paper);
+@media (hover: hover) {
+  .lh-preset:hover {
+    background: var(--lh-deep);
+    border-color: var(--lh-deep);
+    color: var(--lh-paper);
+  }
 }
 
 .lh-preset[aria-pressed="true"] {
@@ -388,7 +394,7 @@
   border: 2px solid var(--lh-ink);
   background: #fffdf5;
   color: var(--lh-ink);
-  font: 520 15px/1.3 Figtree, Arial, sans-serif;
+  font: 520 16px/1.3 Figtree, Arial, sans-serif;
 }
 
 .lh-input::placeholder {
@@ -407,8 +413,10 @@
   font-weight: 800;
 }
 
-.lh-send:hover:not(:disabled) {
-  background: var(--lh-teal-dark);
+@media (hover: hover) {
+  .lh-send:hover:not(:disabled) {
+    background: var(--lh-teal-dark);
+  }
 }
 
 .lh-send:disabled {
@@ -455,6 +463,32 @@
     width: 100%;
     border-radius: 12px;
   }
+}
+
+/* While the phone keyboard is open: fill the visible area and keep the field above it. */
+.lh-typing .lh-launcher,
+.lh-typing .lh-subtitle {
+  display: none;
+}
+
+.lh-typing .lh-panel {
+  position: fixed;
+  top: calc(var(--lh-top) + 6px);
+  right: 12px;
+  left: 12px;
+  width: auto;
+  height: calc(var(--lh-height) - 12px);
+  max-height: 520px;
+  animation: none;
+}
+
+.lh-typing .lh-header {
+  padding-block: 5px;
+}
+
+/* iPhones float their autofill buttons just above the keyboard. */
+.lh-typing .lh-form-wrap {
+  padding-bottom: 28px;
 }
 
 @media (prefers-reduced-motion: reduce) {

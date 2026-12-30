@@ -328,6 +328,7 @@
       inputEl = el("input", "lh-input");
       inputEl.id = "lh-input";
       inputEl.type = "text";
+      inputEl.enterKeyHint = "send";
       inputEl.maxLength = MAX_QUESTION_CHARS;
       inputEl.autocomplete = "off";
       inputEl.placeholder = "Ask about projects, skills, dates...";
@@ -367,6 +368,7 @@
 
         for (const btn of presetButtons) btn.setAttribute("aria-pressed", "false");
         busy = true;
+        inputEl.blur();
         sendBtn.disabled = true;
         inputEl.disabled = true;
 
@@ -471,11 +473,29 @@
     tip.setAttribute("aria-hidden", "true");
     launcher.append(buildLighthouseIcon(), tip);
 
+    // Phones draw the keyboard over fixed elements, so fit the panel into the part still visible.
+    const touch = matchMedia("(pointer: coarse)");
+    const view = window.visualViewport;
+    function fitAboveKeyboard() {
+      const covered = document.documentElement.clientHeight - view.height;
+      const typing = !panel.hidden && document.activeElement === inputEl && view.scale < 1.05 && covered > 120;
+      root.classList.toggle("lh-typing", typing);
+      panel.style.setProperty("--lh-top", view.offsetTop + "px");
+      panel.style.setProperty("--lh-height", view.height + "px");
+    }
+    if (inputEl && view && touch.matches) {
+      view.addEventListener("resize", fitAboveKeyboard);
+      view.addEventListener("scroll", fitAboveKeyboard);
+      inputEl.addEventListener("focus", fitAboveKeyboard);
+      inputEl.addEventListener("blur", () => root.classList.remove("lh-typing"));
+    }
+
     function setOpen(open, restoreFocus) {
       panel.hidden = !open;
       launcher.setAttribute("aria-expanded", String(open));
       if (open) {
-        if (inputEl) inputEl.focus();
+        // On a phone, focusing the field would open the keyboard before the visitor asks for it.
+        if (inputEl && !touch.matches) inputEl.focus();
         else title.focus();
       } else if (restoreFocus) {
         launcher.focus();
