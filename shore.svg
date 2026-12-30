@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 880" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="depth">
+      <stop stop-color="#1f9196"/><stop offset=".18" stop-color="#075c74"/><stop offset="1" stop-color="#064966"/>
+    </linearGradient>
+    <path id="break" d="M1440-6H777Q689 32 729 147T704 377Q665 452 730 540T712 727Q675 769 717 895H1440Z"/>
+    <path id="sand" d="M14 4q13-9 27-4T62 3M5 10h10m35 6h21"/>
+    <path id="ripple" d="M0 10q8-11 20-5t20-3M23 15q8-3 15-1"/>
+    <path id="shell" d="M5 46Q-12 30-3 13q1-9 9-5 2-17 13-9 15-5 14 9 10 2 8 10Q50 36 20 48l-4 5-10-2Z"/>
+  </defs>
+  <g transform="translate(2 600) rotate(-29)" fill="#ed9866" stroke="#dc8152" stroke-width="2">
+    <use href="#shell"/>
+    <path d="M5 10 11 46 20 0 16 45 34 9 19 46" stroke="#ffdfaa" stroke-width="3" fill="none"/>
+  </g>
+  <g fill="none" stroke="#d88d57" stroke-width="3" stroke-linecap="round">
+    <use href="#sand" x="581" y="46"/><use href="#sand" x="66" y="371"/>
+    <use href="#sand" x="619" y="690"/><use href="#sand" x="29" y="631"/>
+    <use href="#sand" x="300" y="810"/><use href="#sand" x="17" y="186"/>
+  </g>
+  <use href="#break" fill="#e2a565" transform="translate(-36 2)"/>
+  <use href="#break" fill="#fff5d2" transform="translate(-32 0)"/>
+  <use href="#break" fill="#87d9c6" transform="translate(-17 0)"/>
+  <use href="#break" fill="url(#depth)"/>
+  <g stroke="#fffbdf" fill="none" stroke-linecap="round">
+    <path d="M718 47q-15 33 11 90t-7 165M685 357q-53 77-3 138t17 166m7 87q-23 27-12 94" stroke-width="5" stroke-dasharray="17 10 48 16"/>
+    <path d="M739 45q-9 23 10 83t-17 180m-25 66q-37 82 20 139t15 178m-26 50q-25 20 5 113" stroke-width="3" stroke-dasharray="23 12 4 11"/>
+  </g>
+  <g fill="none" stroke="#2e8c9c" stroke-width="4" stroke-linecap="round">
+    <use href="#ripple" x="1365" y="75"/><use href="#ripple" x="1289" y="325"/>
+    <use href="#ripple" x="793" y="382"/><use href="#ripple" x="1360" y="612"/>
+    <use href="#ripple" x="810" y="653"/><use href="#ripple" x="1270" y="802"/>
+  </g>
+</svg>
